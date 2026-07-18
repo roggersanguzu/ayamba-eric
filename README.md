@@ -37,7 +37,6 @@ The local `.env` has already been created and is excluded from Git. Add these se
 
 ```env
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
-NEXT_PUBLIC_BACKGROUND_MUSIC_URL=https://your-licensed-audio-source.example/track.mp3
 MONGODB_URI=mongodb+srv://...
 MONGODB_DB=roggers_portfolio
 CLOUDINARY_CLOUD_NAME=...
@@ -52,7 +51,6 @@ AUTH_SECRET=...
 - Copy Cloudinary credentials from **Cloudinary Console → Settings → API Keys**.
 - Use a long random `AUTH_SECRET` in production.
 - Update `NEXT_PUBLIC_SITE_URL` after the production domain is known.
-- `NEXT_PUBLIC_BACKGROUND_MUSIC_URL` is optional. Use only a licensed HTTPS audio source. Without it, the original built-in island-country ambience plays.
 
 ## Run locally
 

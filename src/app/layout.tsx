@@ -3,7 +3,6 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import InteractionLayer from "@/components/interaction-layer";
-import BackgroundMusic from "@/components/background-music";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -90,7 +89,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body><InteractionLayer/><BackgroundMusic trackUrl={process.env.NEXT_PUBLIC_BACKGROUND_MUSIC_URL}/>{children}</body>
+      <body><InteractionLayer/>{children}</body>
     </html>
   );
 }
