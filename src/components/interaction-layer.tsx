@@ -74,8 +74,9 @@ export default function InteractionLayer() {
   }
 
   const isAdmin = pathname.startsWith("/admin");
+  const isCapability = pathname.startsWith("/services/");
   return <>
-    {!isAdmin && <div className="ambient-light-field" aria-hidden="true"><i/><i/><i/></div>}
+    {!isAdmin && !isCapability && <div className="ambient-light-field" aria-hidden="true"><i/><i/><i/></div>}
     {!isAdmin && <button className={`sound-toggle ${sound ? "is-on" : ""}`} onClick={toggleSound} aria-label={sound ? "Mute interface sounds" : "Enable interface sounds"} aria-pressed={sound} title={sound ? "Interface sounds on" : "Interface sounds off"}>{sound ? <Volume2 size={17}/> : <VolumeX size={17}/>}<span>{sound ? "Sound on" : "Sound off"}</span></button>}
   </>;
 }
