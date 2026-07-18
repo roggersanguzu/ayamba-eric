@@ -8,8 +8,9 @@ import type { SiteData } from "@/lib/types";
 import { serviceSlug } from "@/lib/service-details";
 import {
   Accessibility, ArrowRight, ArrowUpRight, Check, ChevronDown, Close, Copy, ExternalLink,
-  Linkedin, MapPin, Menu, Moon, Phone, RotateCcw, Search, serviceIcons, Sun, Terminal, WhatsApp, XIcon,
+  Linkedin, MapPin, Menu, Moon, Phone, RotateCcw, Search, serviceIcons, Terminal, WhatsApp, XIcon,
 } from "./icons";
+import ThemeToggle from "./theme-toggle";
 
 const navigation = [["Expertise", "#expertise"], ["Code", "#code"], ["Work", "#work"], ["About", "#about"], ["Contact", "#contact"]];
 const typingPhrases = ["business web applications.", "secure payment integrations.", "useful AI assistants.", "intelligent data systems."];
@@ -88,27 +89,6 @@ function useSystemReducedMotion() {
   return useSyncExternalStore(subscribeToMotionPreference, () => window.matchMedia("(prefers-reduced-motion: reduce)").matches, () => false);
 }
 
-function ThemeButton() {
-  const [dark, setDark] = useState(false);
-  useEffect(() => {
-    const saved = localStorage.getItem("portfolio-theme");
-    const nextDark = saved === "dark";
-    document.documentElement.dataset.theme = nextDark ? "dark" : "light";
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setDark(nextDark);
-    const syncTheme = () => setDark(document.documentElement.dataset.theme === "dark");
-    window.addEventListener("portfolio-theme-change", syncTheme);
-    return () => window.removeEventListener("portfolio-theme-change", syncTheme);
-  }, []);
-  function toggle() {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.dataset.theme = next ? "dark" : "light";
-    localStorage.setItem("portfolio-theme", next ? "dark" : "light");
-  }
-  return <button className="icon-button" onClick={toggle} aria-label={`Switch to ${dark ? "light" : "dark"} theme`}>{dark ? <Sun /> : <Moon />}</button>;
-}
-
 function Header({ data, onAccessibility, onCommand }: { data: SiteData; onAccessibility: () => void; onCommand: () => void }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -123,7 +103,7 @@ function Header({ data, onAccessibility, onCommand }: { data: SiteData; onAccess
         <div className="header-actions">
           <button className="command-button" onClick={onCommand} aria-label="Open command palette"><Search size={16}/><span>Navigate</span><kbd>Ctrl K</kbd></button>
           <button className="access-button" onClick={onAccessibility}><Accessibility size={18}/><span>Accessibility</span></button>
-          <ThemeButton />
+          <ThemeToggle />
           <button className="icon-button menu-button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <Close /> : <Menu />}</button>
         </div>
       </div>

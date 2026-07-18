@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Volume2, VolumeX } from "./icons";
+import ThemeToggle from "./theme-toggle";
 
 type AudioWindow = Window & typeof globalThis & { webkitAudioContext?: typeof AudioContext };
 
@@ -78,5 +79,6 @@ export default function InteractionLayer() {
   return <>
     {!isAdmin && !isCapability && <div className="ambient-light-field" aria-hidden="true"><i/><i/><i/></div>}
     {!isAdmin && !isCapability && <button className={`sound-toggle ${sound ? "is-on" : ""}`} onClick={toggleSound} aria-label={sound ? "Mute interface sounds" : "Enable interface sounds"} aria-pressed={sound} title={sound ? "Interface sounds on" : "Interface sounds off"}>{sound ? <Volume2 size={17}/> : <VolumeX size={17}/>}<span>{sound ? "Sound on" : "Sound off"}</span></button>}
+    {!isAdmin && isCapability && <ThemeToggle className="route-theme-toggle"/>}
   </>;
 }
