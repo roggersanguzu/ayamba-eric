@@ -524,19 +524,19 @@ button:disabled, input:disabled { cursor: not-allowed; }
 .cap-brand { display: flex; align-items: center; gap: 9px; font-size: 11px; }
 .cap-brand > span { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--paper); background: var(--ink); font: 750 9px var(--font-geist-mono),monospace; }
 .cap-brand b { font-weight: 750; }
-.cap-hero { min-height: 750px; display: grid; grid-template-columns: .84fr 1.16fr; align-items: center; gap: clamp(55px,8vw,110px); padding-block: 90px 105px; }
+.cap-hero { min-height: 680px; display: grid; grid-template-columns: minmax(0,880px); align-items: center; gap: 0; padding-block: 90px 105px; }
 .cap-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; color: var(--muted); font: 700 9px var(--font-geist-mono),monospace; text-transform: uppercase; letter-spacing: .1em; }
 .cap-icon { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; color: var(--accent); background: var(--surface); }
-.cap-hero h1 { max-width: 620px; margin: 0; font-size: clamp(50px,6.2vw,84px); line-height: .98; letter-spacing: -.065em; }
-.cap-promise { max-width: 580px; margin: 30px 0 0; color: var(--ink-soft); font-size: clamp(18px,2vw,25px); line-height: 1.45; letter-spacing: -.026em; font-weight: 520; }
-.cap-audience { max-width: 550px; margin: 19px 0 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+.cap-hero h1 { max-width: 880px; margin: 0; font-size: clamp(50px,6.2vw,84px); line-height: .98; letter-spacing: -.065em; }
+.cap-promise { max-width: 720px; margin: 30px 0 0; color: var(--ink-soft); font-size: clamp(18px,2vw,25px); line-height: 1.45; letter-spacing: -.026em; font-weight: 520; }
+.cap-audience { max-width: 680px; margin: 19px 0 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
 .cap-actions { display: flex; align-items: center; gap: 25px; margin-top: 31px; }
 .cap-text-link { display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); padding-block: 7px; font-size: 11px; font-weight: 750; transition: color .2s,border-color .2s; }
 .cap-text-link:hover { color: var(--accent); border-color: var(--accent); }
 .cap-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 30px 0 0; padding: 0; list-style: none; }
 .cap-tags li { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); background: var(--surface); font-size: 9px; font-weight: 700; }
 .cap-tags svg { color: var(--accent); }
-.cap-preview-wrap { min-width: 0; position: relative; isolation: isolate; padding: 16px; border: 1px solid var(--line); border-radius: 22px; background: color-mix(in srgb,var(--surface) 88%,transparent); box-shadow: var(--shadow); transform: none; transition: border-color .25s ease,box-shadow .25s ease; }
+.cap-preview-wrap { display: none; min-width: 0; position: relative; isolation: isolate; padding: 16px; border: 1px solid var(--line); border-radius: 22px; background: color-mix(in srgb,var(--surface) 88%,transparent); box-shadow: var(--shadow); transform: none; transition: border-color .25s ease,box-shadow .25s ease; }
 .cap-preview-wrap:hover { border-color: color-mix(in srgb,var(--accent) 45%,var(--line)); box-shadow: 0 28px 75px rgba(20,37,31,.16); }
 .cap-preview-wrap::before { content: ""; position: absolute; z-index: -1; width: 170px; height: 170px; top: -52px; right: -42px; border-radius: 42% 58% 55% 45%; background: color-mix(in srgb,var(--accent) 30%,transparent); filter: blur(2px); pointer-events: none; }
 .cap-preview-label,.cap-preview-note { display: flex; align-items: center; justify-content: space-between; padding: 0 5px 12px; color: var(--muted); font: 700 7px var(--font-geist-mono),monospace; text-transform: uppercase; letter-spacing: .09em; }
@@ -610,7 +610,6 @@ button:disabled, input:disabled { cursor: not-allowed; }
 @media (max-width: 420px) {
   .service-card { min-height: 0; }
   .cap-kicker { align-items: flex-start; overflow-wrap: anywhere; }
-  .cap-preview-label span:last-child { display: none; }
   .work-cards { grid-template-columns: 1fr; }
   .payment-methods { margin-inline: 10px; }
   .payment-methods div { padding-inline: 5px; }
