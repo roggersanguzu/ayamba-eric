@@ -576,3 +576,57 @@ button:disabled, input:disabled { cursor: not-allowed; }
   .admin-page-back { position: relative; top: auto; left: auto; margin: 2px 0 25px; }
   .cap-shell { width: calc(100% - 32px); }.cap-header-inner { height: 68px; grid-template-columns: 1fr auto; }.cap-brand { display: none; }.cap-header-cta { font-size: 0; }.cap-header-cta svg { width: 19px; height: 19px; }.cap-hero { min-height: auto; gap: 55px; padding-block: 58px 70px; }.cap-hero h1 { font-size: clamp(47px,14vw,67px); }.cap-promise { font-size: 19px; }.cap-actions { align-items: flex-start; flex-direction: column; gap: 13px; }.cap-ui { min-height: 390px; }.cap-preview-wrap { padding: 10px; border-radius: 15px; }.cap-preview-label { padding: 2px 4px 10px; }.cap-preview-note { flex-wrap: wrap; gap: 10px; }.product-layout { grid-template-columns: 1fr; }.product-layout aside { display: none; }.product-layout section { padding: 22px 14px; }.work-cards { gap: 7px; }.work-cards > div { padding: 10px; }.payment-total strong { font-size: 24px; }.payment-methods { margin-inline: 13px; }.payment-methods div { padding: 10px 7px; }.transaction-row { margin-inline: 13px; grid-template-columns: auto 1fr auto; }.transaction-row > strong { display: none; }.chat-bubble { max-width: 86%; }.dash-metrics { gap: 5px; margin-inline: 12px; }.dash-metrics div { padding: 10px 7px; }.dash-metrics b { font-size: 14px; }.dash-chart { margin-inline: 14px; }.public-actions { grid-template-columns: 1fr; }.cap-outcome-strip > div { grid-template-columns: 1fr; padding-block: 25px; }.cap-outcome-strip > div > span { margin-bottom: 12px; }.cap-outcome-strip div div { min-height: 63px; padding: 12px 0; border-left: 0; border-top: 1px solid var(--line); }.cap-section { padding-block: 90px; }.cap-section-heading,.cap-faq-section { grid-template-columns: 1fr; gap: 25px; }.cap-section-heading { margin-bottom: 40px; }.deliverable-grid,.process-grid { grid-template-columns: 1fr; }.deliverable-grid article { min-height: 230px; }.deliverable-grid h3,.process-grid h3 { margin-top: 48px; }.cap-process { padding-block: 90px; }.cap-cta { min-height: 440px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 32px; margin-bottom: 70px; padding: 38px 27px; }.cap-cta h2 { font-size: 43px; }.service-pagination { margin-bottom: 70px; }.service-pagination a { min-height: 105px; }.service-pagination b { max-width: 140px; font-size: 13px; }.cap-footer > div { flex-wrap: wrap; justify-content: flex-start; padding-block: 30px; }.cap-footer a:last-child { width: 100%; }
 }
+
+/* Stable, self-contained capability screens on phones and touch devices. */
+@media (max-width: 700px) {
+  .capability-page { overflow-x: clip; }
+  .cap-header-inner { grid-template-columns: minmax(0,1fr) auto; }
+  .cap-hero-copy,.cap-preview-wrap,.cap-ui { width: 100%; min-width: 0; max-width: 100%; }
+  .cap-hero h1 { max-width: 100%; font-size: clamp(43px,13vw,60px); overflow-wrap: break-word; text-wrap: balance; }
+  .cap-promise,.cap-audience { overflow-wrap: anywhere; }
+  .cap-preview-wrap { transform: none; }
+  .cap-preview-wrap::before { right: -24px; }
+  .product-layout { grid-template-columns: minmax(0,1fr); }
+  .product-layout section { min-width: 0; }
+  .work-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .work-cards > button { min-width: 0; padding: 10px; }
+  .work-cards p,.workflow-row p,.transaction-row p,.case-status p { min-width: 0; }
+  .work-cards small,.workflow-row small,.transaction-row small,.case-status small { overflow-wrap: anywhere; }
+  .payment-total strong { overflow-wrap: anywhere; }
+  .payment-methods { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .payment-methods div { min-width: 0; }
+  .transaction-row { grid-template-columns: auto minmax(0,1fr) auto; }
+  .dash-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .dash-metrics button { min-width: 0; padding: 10px 7px; }
+  .public-actions > button,.case-status { grid-template-columns: auto minmax(0,1fr) auto; }
+  .cap-cta h2,.service-pagination b,.cap-footer a:last-child { overflow-wrap: anywhere; }
+  .service-pagination a { min-width: 0; }
+  .service-pagination a:first-child { padding-right: 12px; }
+  .service-pagination a:last-child { padding-left: 12px; }
+}
+
+@media (max-width: 420px) {
+  .service-card { min-height: 0; }
+  .cap-kicker { align-items: flex-start; overflow-wrap: anywhere; }
+  .cap-preview-label span:last-child { display: none; }
+  .work-cards { grid-template-columns: 1fr; }
+  .payment-methods { margin-inline: 10px; }
+  .payment-methods div { padding-inline: 5px; }
+  .transaction-row { margin-inline: 10px; padding-inline: 7px; }
+  .dash-metrics { margin-inline: 10px; }
+  .dash-chart { width: calc(100% - 20px)!important; margin-inline: 10px; }
+  .public-welcome { padding-inline: 15px; }
+  .public-actions,.case-status { margin-inline: 10px; }
+  .cap-cta { padding-inline: 22px; }
+  .cap-cta h2 { font-size: 38px; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .service-card,.project-card-v2,.cap-preview-wrap,.deliverable-grid article { will-change: auto; }
+  .service-card:hover,.service-card:active { z-index: auto; transform: none; box-shadow: none; }
+  .service-card:hover .service-icon,.service-card:hover .service-action svg { transform: none; }
+  .cap-preview-wrap:hover { transform: none; box-shadow: var(--shadow); }
+  .cap-preview-wrap::before { animation: none; }
+  .work-cards > button:hover,.workflow-row:is(button):hover,.transaction-row:is(button):hover,
+  .dash-metrics button:hover,.public-actions > button:hover,.deliverable-grid article:hover { transform: none; }
+}
