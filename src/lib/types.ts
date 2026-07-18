@@ -1,0 +1,46 @@
+export type Project = {
+  id: string;
+  title: string;
+  summary: string;
+  description: string;
+  url: string;
+  repository?: string;
+  image?: string;
+  category: string;
+  technologies: string[];
+  featured: boolean;
+  createdAt: string;
+};
+
+export type Service = {
+  title: string;
+  description: string;
+  icon: string;
+  capabilities: string[];
+};
+
+export type SiteData = {
+  name: string;
+  shortName: string;
+  role: string;
+  eyebrow: string;
+  heroTitle: string;
+  heroAccent: string;
+  heroDescription: string;
+  about: string;
+  location: string;
+  availability: string;
+  email: string;
+  ugandaPhone: string;
+  kenyaPhone: string;
+  whatsapp: string;
+  linkedin: string;
+  x: string;
+  yearsExperience: string;
+  projectsDelivered: string;
+  sectorsServed: string;
+  services: Service[];
+  skills: string[];
+  projects: Project[];
+  updatedAt?: string;
+};
