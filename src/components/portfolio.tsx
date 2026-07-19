@@ -579,7 +579,7 @@ function Expertise({ data }: { data: SiteData }) {
           return (
             <Link
               className="service-card reveal"
-              href={`/services/${serviceSlug(service)}`}
+              href={""} //After Broken Screen Resolution Fixed is when to activate
               aria-label={`Explore ${service.title}`}
               style={{ "--delay": `${index * 55}ms` } as CSSProperties}
               key={service.title}
