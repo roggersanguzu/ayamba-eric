@@ -5989,4 +5989,12 @@ input:disabled {
   .cap-preview-wrap::before {
     animation: none !important;
   }
+  .ambient-light-field {
+    display: none !important;
+  }
+  .sound-toggle,
+  .route-theme-toggle {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
 }

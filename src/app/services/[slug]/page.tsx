@@ -8,10 +8,14 @@ import { getSiteData } from "@/lib/site-data";
 type PageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return defaultSiteData.services.map((service) => ({ slug: serviceSlug(service) }));
+  return defaultSiteData.services.map((service) => ({
+    slug: serviceSlug(service),
+  }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const data = await getSiteData();
   const service = data.services.find((item) => serviceSlug(item) === slug);
@@ -21,7 +25,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: service.title,
     description: detail?.promise || service.description,
     alternates: { canonical: `/services/${slug}` },
-    openGraph: { title: `${service.title} | Roggers Anguzu`, description: detail?.promise || service.description, url: `/services/${slug}`, images: ["/opengraph-image"] },
+    openGraph: {
+      title: `${service.title} | Roggers Anguzu`,
+      description: detail?.promise || service.description,
+      url: `/services/${slug}`,
+      images: ["/opengraph-image"],
+    },
   };
 }
 
@@ -33,8 +42,33 @@ export default async function CapabilityPage({ params }: PageProps) {
   const service = data.services[index];
   const detail = getServiceDetail(service);
   if (!detail) notFound();
-  const previous = data.services[(index - 1 + data.services.length) % data.services.length];
+  const previous =
+    data.services[(index - 1 + data.services.length) % data.services.length];
   const next = data.services[(index + 1) % data.services.length];
-  const structuredData = { "@context": "https://schema.org", "@type": "Service", name: service.title, description: detail.promise, provider: { "@type": "Person", name: data.name, email: data.email }, areaServed: "Worldwide", serviceType: service.title };
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}/><ServiceDetailPage service={service} detail={detail} data={data} previous={previous} next={next}/></>;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: detail.promise,
+    provider: { "@type": "Person", name: data.name, email: data.email },
+    areaServed: "Worldwide",
+    serviceType: service.title,
+  };
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
+      <ServiceDetailPage
+        service={service}
+        detail={detail}
+        data={data}
+        previous={previous}
+        next={next}
+      />
+    </>
+  );
 }

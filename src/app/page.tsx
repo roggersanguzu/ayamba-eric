@@ -17,5 +17,15 @@ export default async function Home() {
     address: { "@type": "PostalAddress", addressRegion: "East Africa" },
   };
 
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}/><Portfolio data={data}/></>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
+      <Portfolio data={data} />
+    </>
+  );
 }
