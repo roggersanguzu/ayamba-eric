@@ -86,7 +86,7 @@ export default function ServiceDetailPage({ service, detail, data, previous, nex
 
       <section className="cap-section cap-shell">
         <div className="cap-section-heading"><div><span className="eyebrow">What I build</span><h2>A complete system, not an isolated screen.</h2></div><p>Strategy, interface design, engineering, data, and deployment stay connected from the first decision to day-to-day use.</p></div>
-        <div className="deliverable-grid">{detail.deliverables.map((item, index) => <a href="#cap-contact" key={item.title} aria-label={`Discuss ${item.title}`}><article><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.description}</p><small>Discuss this deliverable <ArrowUpRight size={13}/></small></article></a>)}</div>
+        <div className="deliverable-grid">{detail.deliverables.map((item, index) => <a href="#cap-contact" key={item.title} aria-label={`Discuss ${item.title}`} onClick={(event) => event.preventDefault()}><article><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.description}</p><small>Discuss this deliverable <ArrowUpRight size={13}/></small></article></a>)}</div>
       </section>
 
       <section className="cap-process"><div className="cap-shell"><div className="cap-section-heading"><div><span className="eyebrow">Working together</span><h2>Clear from discovery to deployment.</h2></div><p>Every engagement is adapted to the risk, users, and stage of the product, with useful progress visible throughout.</p></div><div className="process-grid">{detail.stages.map((stage) => <article key={stage.number}><span>{stage.number}</span><h3>{stage.title}</h3><p>{stage.description}</p></article>)}</div></div></section>
