@@ -5941,6 +5941,80 @@ input:disabled {
   }
 }
 
+/* ==========================================================================
+   MOBILE "BROKEN TV / STATIC" FLICKER FIX
+   --------------------------------------------------------------------------
+   Root cause: .ambient-light-field is a position:fixed, full-viewport,
+   continuously-animated layer using mix-blend-mode. Blend modes cannot be
+   isolated onto their own GPU compositor layer the way transforms/opacity
+   can — the browser must recomposite every pixel underneath them on every
+   frame. Stacked on top of that, several elements (.site-header,
+   .service-card, .access-panel, .route-state-card, .cap-header,
+   .cap-preview-wrap, .editor-glass, .morphism-shape, .hero-signal) use
+   backdrop-filter: blur(), which is similarly expensive to recomposite.
+   Combined with ongoing CSS animations/transitions, mobile GPUs (Android
+   Chrome/WebView in particular) can't finish compositing a full frame
+   before the next one starts. The result is torn, ghosted, or duplicated
+   frames — the "broken TV / lost signal" static effect described.
+
+   Fix: on touch/coarse-pointer devices and narrow viewports, disable the
+   blend-mode overlay and the decorative blurred blobs entirely, and swap
+   backdrop-filter blur for a solid background on the elements that used
+   it. This removes the per-frame recomposite cost. Desktop/pointer:fine
+   devices are completely unaffected — all original visuals remain there.
+   ========================================================================== */
+
+@media (hover: none), (pointer: coarse) {
+  .ambient-light-field,
+  .morphism-shape {
+    display: none !important;
+  }
+
+  .site-header,
+  .service-card,
+  .access-panel,
+  .route-state-card,
+  .cap-header,
+  .cap-preview-wrap,
+  .editor-glass,
+  .hero-signal {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .site-header {
+    background: color-mix(in srgb, var(--paper) 96%, transparent) !important;
+  }
+  .service-card {
+    background: var(--paper-strong) !important;
+  }
+  .access-panel {
+    background: var(--paper-strong) !important;
+  }
+  .route-state-card {
+    background: var(--paper-strong) !important;
+  }
+  .cap-header {
+    background: color-mix(in srgb, var(--paper) 96%, transparent) !important;
+  }
+  .cap-preview-wrap {
+    background: var(--surface) !important;
+  }
+  .editor-glass {
+    background: #0c1512 !important;
+  }
+  .hero-signal {
+    background: rgba(19, 34, 29, 0.96) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .ambient-light-field,
+  .morphism-shape {
+    display: none !important;
+  }
+}
+
 @media (hover: none), (pointer: coarse) {
   .service-card,
   .project-card-v2,
