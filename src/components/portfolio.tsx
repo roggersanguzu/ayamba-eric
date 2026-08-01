@@ -23,7 +23,7 @@ function Header({ data, onAccessibility }: { data: SiteData; onAccessibility: ()
 function Hero({ data }: { data: SiteData }) {
   return <section className="new-hero new-shell" id="top">
     <div className="hero-copy reveal"><p className="hero-kicker">{data.eyebrow}</p><h1>{data.heroTitle}<em>{data.heroAccent}</em></h1><p className="hero-lede">{data.heroDescription}</p><div className="hero-actions"><a className="primary-action" href="#projects">See my work <ArrowRight/></a><a className="text-action" href={data.cvUrl} download>Download CV <ArrowUpRight/></a></div><div className="hero-proof"><div><b>{data.projectsDelivered}</b><span>projects delivered</span></div><div><b>{data.yearsExperience}</b><span>years building</span></div><div><b>{data.sectorsServed}</b><span>sectors served</span></div></div></div>
-    <div className="portrait-stage reveal"><div className="portrait-backdrop"/><div className="portrait-card"><Image src="/images/Profile_Anguzu.png" alt={`${data.name}, software developer`} fill priority sizes="(max-width: 800px) 90vw, 42vw"/></div><div className="portrait-note"><span>Available across</span><b>Uganda · Kenya · Remote</b></div><div className="tech-chip"><i/> Building useful systems</div></div>
+    <div className="portrait-stage reveal"><div className="portrait-circle"><Image src="/images/Profile_Anguzu.png" alt={`${data.name}, software developer`} fill priority sizes="(max-width: 800px) 82vw, 38vw"/></div><div className="portrait-status"><i/><span>Roggers Anguzu</span><b>Software developer</b></div></div>
   </section>;
 }
 
