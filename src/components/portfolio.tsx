@@ -8,7 +8,7 @@ import ThemeToggle from "./theme-toggle";
 
 const nav = [["Projects", "#projects"], ["Profile", "#profile"], ["Expertise", "#expertise"], ["Contact", "#contact"]];
 const projectImportance: Record<string, number> = { "chuu-auction": 90, "arua-city-local-government": 80, "gbv-reporting-support": 70, "arua-smart-waste": 60, "bus-booking-system": 50, "electronics-business-store": 40 };
-const projectScreenshots: Record<string, string> = { "gbv-reporting-support": "/images/projects/gbv-support-landing.png", "bus-booking-system": "/images/projects/bus-booking-landing.png", "electronics-business-store": "/images/projects/electronics-store-landing.png", "chuu-auction": "/images/projects/chuu-auction-landing.png" };
+const projectScreenshots: Record<string, string> = { "arua-city-local-government": "/images/projects/arua-city-landing.png", "arua-smart-waste": "/images/projects/smart-waste-landing.png", "gbv-reporting-support": "/images/projects/gbv-support-landing.png", "bus-booking-system": "/images/projects/bus-booking-landing.png", "electronics-business-store": "/images/projects/electronics-store-landing.png", "chuu-auction": "/images/projects/chuu-auction-landing.png" };
 type AccessSettings = { contrast: boolean; text: boolean; readable: boolean; links: boolean; motion: boolean; spacing: boolean };
 const initialAccess: AccessSettings = { contrast: false, text: false, readable: false, links: false, motion: false, spacing: false };
 
