@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { SiteData } from "@/lib/types";
-import { Accessibility, ArrowRight, ArrowUpRight, Check, Close, Github, Linkedin, Mail, MapPin, Menu, Phone, RotateCcw, WhatsApp } from "./icons";
+import { Accessibility, ArrowRight, ArrowUpRight, Check, Close, Github, Linkedin, Mail, MapPin, Phone, RotateCcw, WhatsApp } from "./icons";
 import ThemeToggle from "./theme-toggle";
 
 const nav = [["Projects", "#projects"], ["Profile", "#profile"], ["Expertise", "#expertise"], ["Contact", "#contact"]];
@@ -14,11 +14,12 @@ const initialAccess: AccessSettings = { contrast: false, text: false, readable: 
 
 function Header({ data, onAccessibility }: { data: SiteData; onAccessibility: () => void }) {
   const [open, setOpen] = useState(false);
+  useEffect(()=>{document.body.classList.toggle("portfolio-menu-open",open);const close=(event:KeyboardEvent)=>event.key==="Escape"&&setOpen(false);window.addEventListener("keydown",close);return()=>{document.body.classList.remove("portfolio-menu-open");window.removeEventListener("keydown",close)}},[open]);
   return <header className="new-header"><div className="new-shell header-row">
     <a className="new-brand" href="#top"><span>{data.shortName}</span><div><b>{data.name}</b><small>Software & intelligent systems</small></div></a>
     <nav>{nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
-    <div className="header-tools"><button className="icon-button inclusion-button" onClick={onAccessibility} aria-label="Open inclusivity settings" title="Inclusivity settings"><Accessibility/></button><ThemeToggle/><a className="header-cta" href={`https://wa.me/${data.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent("Hi Roggers, I would like to discuss a project with you.")}`} target="_blank" rel="noreferrer">Contact me <WhatsApp size={16}/></a><button className={`mobile-menu ${open?"is-open":""}`} onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-expanded={open}>{open ? <Close/> : <Menu/>}</button></div>
-  </div>{open && <nav className="mobile-nav">{nav.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}<ArrowRight/></a>)}</nav>}</header>;
+    <div className="header-tools"><button className="icon-button inclusion-button" onClick={onAccessibility} aria-label="Open inclusivity settings" title="Inclusivity settings"><Accessibility/></button><ThemeToggle/><a className="header-cta" href={`https://wa.me/${data.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent("Hi Roggers, I would like to discuss a project with you.")}`} target="_blank" rel="noreferrer">Contact me <WhatsApp size={16}/></a><button className={`mobile-menu ${open?"is-open":""}`} onClick={() => setOpen(!open)} aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="mobile-navigation"><span/><span/><span/></button></div>
+  </div><nav id="mobile-navigation" className={`mobile-nav ${open?"is-open":""}`} aria-hidden={!open}>{nav.map(([label, href],index) => <a key={href} href={href} tabIndex={open?0:-1} style={{"--menu-index":index} as CSSProperties} onClick={() => setOpen(false)}><small>0{index+1}</small><span>{label}</span><ArrowRight/></a>)}</nav></header>;
 }
 
 function Hero({ data }: { data: SiteData }) {
