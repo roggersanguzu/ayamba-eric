@@ -10,7 +10,7 @@ import { ArrowLeft, ArrowUpRight, Edit, LogOut, Trash, Upload } from "./icons";
 const blankProject: Project = {
   id: "", title: "", summary: "", description: "", url: "", repository: "", image: "",
   category: "Web application", technologies: [], featured: true, createdAt: "",
-  priority: 100,
+  priority: 1100,
 };
 
 export default function AdminDashboard({ initialData }: { initialData: SiteData }) {

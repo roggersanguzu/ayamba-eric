@@ -47,7 +47,7 @@ export async function POST(request: Request) {
     title: project.title.trim(),
     technologies: project.technologies || [],
     createdAt: project.createdAt || new Date().toISOString(),
-    priority: project.priority ?? 100,
+    priority: project.priority ?? 1100,
   };
 
   try {
