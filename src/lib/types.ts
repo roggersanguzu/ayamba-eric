@@ -9,6 +9,7 @@ export type Project = {
   category: string;
   technologies: string[];
   featured: boolean;
+  priority?: number;
   createdAt: string;
 };
 
@@ -39,6 +40,8 @@ export type SiteData = {
   yearsExperience: string;
   projectsDelivered: string;
   sectorsServed: string;
+  cvUrl: string;
+  education: { qualification: string; institution: string; period: string; detail?: string }[];
   services: Service[];
   skills: string[];
   projects: Project[];

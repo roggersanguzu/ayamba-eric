@@ -3,16 +3,16 @@ import type { SiteData } from "./types";
 export const defaultSiteData: SiteData = {
   name: "Roggers Anguzu",
   shortName: "RA",
-  role: "Software Developer & Intelligent Systems Builder",
+  role: "Software Developer & Linguistic Data Scientist",
   eyebrow: "Senior software engineering · East Africa",
-  heroTitle: "I build dependable software for",
-  heroAccent: "people doing important work.",
+  heroTitle: "I build software that",
+  heroAccent: "solves real problems.",
   heroDescription:
-    "I help businesses, public institutions, and mission-driven teams turn demanding work into clear web platforms, secure payment experiences, and useful intelligent systems.",
+    "I’m Roggers, a software developer and linguistic data scientist. I turn complex ideas into web platforms, intelligent tools, and digital services that people can use with confidence.",
   about:
-    "I am a product-minded software developer focused on turning complex operational challenges into clear, dependable digital experiences. From discovery and architecture to deployment and iteration, I bring engineering rigor, strong visual judgment, and a practical understanding of how organizations work.",
+    "I am a Computer Science graduate specialising in linguistic data science and natural language processing for underrepresented languages. I combine product engineering with research in knowledge graphs, multilingual language modelling, corpus development, and scalable infrastructure to build technology that works in real communities.",
   location: "Uganda · Kenya · Remote worldwide",
-  availability: "Open to contracts & collaborations",
+  availability: "Available for selected work",
   email: "anguzuroggers111@gmail.com",
   ugandaPhone: "+256786553418",
   kenyaPhone: "+254797146061",
@@ -22,6 +22,11 @@ export const defaultSiteData: SiteData = {
   yearsExperience: "5+",
   projectsDelivered: "30+",
   sectorsServed: "8+",
+  cvUrl: "/Roggers-Anguzu-CV.pdf",
+  education: [
+    { qualification: "BSc Applied Computer Technology", institution: "United States International University–Africa, Nairobi", period: "Aug 2022 — Sep 2026", detail: "CGPA 3.619/4.0 · Top 5% of the 2026 class · 9-time Dean’s List · Mastercard Foundation Scholar. Final project: an ML web verification system for animal auctions in Uganda." },
+    { qualification: "Computer Networks & Telecommunications Technical Training", institution: "Jesuit Refugee Service, Kampala", period: "Mar 2022 — Aug 2022", detail: "Top 2% of the 2022 class. Final project: scalable data-centre infrastructure design and performance simulation." },
+  ],
   services: [
     {
       title: "Business web applications",

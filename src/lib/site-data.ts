@@ -15,7 +15,7 @@ export async function getSiteData(): Promise<SiteData> {
 
   const { _id: _ignored, ...data } = document;
   void _ignored;
-  return { ...defaultSiteData, ...data };
+  return { ...defaultSiteData, ...data, education: data.education || defaultSiteData.education, cvUrl: data.cvUrl || defaultSiteData.cvUrl };
 }
 
 export async function saveSiteData(data: SiteData): Promise<SiteData> {

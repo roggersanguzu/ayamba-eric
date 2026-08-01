@@ -10,6 +10,7 @@ import { ArrowLeft, ArrowUpRight, Edit, LogOut, Trash, Upload } from "./icons";
 const blankProject: Project = {
   id: "", title: "", summary: "", description: "", url: "", repository: "", image: "",
   category: "Web application", technologies: [], featured: true, createdAt: "",
+  priority: 100,
 };
 
 export default function AdminDashboard({ initialData }: { initialData: SiteData }) {
@@ -21,6 +22,7 @@ export default function AdminDashboard({ initialData }: { initialData: SiteData 
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const skillsText = useMemo(() => data.skills.join(", "), [data.skills]);
+  const educationText = useMemo(() => data.education.map((item) => [item.qualification, item.institution, item.period, item.detail || ""].join(" | ")).join("\n"), [data.education]);
 
   function update(field: keyof SiteData, value: string | string[]) {
     setData((current) => ({ ...current, [field]: value }));
@@ -34,7 +36,7 @@ export default function AdminDashboard({ initialData }: { initialData: SiteData 
     setData(result.data); setMessage({ type: "success", text: "Portfolio details are live." }); router.refresh();
   }
 
-  function updateProject(field: keyof Project, value: string | boolean | string[]) {
+  function updateProject(field: keyof Project, value: string | boolean | string[] | number) {
     setProject((current) => ({ ...current, [field]: value }));
   }
 
@@ -53,6 +55,18 @@ export default function AdminDashboard({ initialData }: { initialData: SiteData 
       setUploading(false);
       event.target.value = "";
     }
+  }
+
+  async function uploadCv(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]; if (!file) return;
+    setUploading(true); setMessage(null);
+    const payload = new FormData(); payload.set("file", file);
+    try {
+      const response = await fetch("/api/admin/upload", { method: "POST", body: payload });
+      const result = await response.json();
+      if (!response.ok) return setMessage({ type: "error", text: result.error || "CV upload failed." });
+      update("cvUrl", result.url); setMessage({ type: "success", text: "CV uploaded. Save and publish to make it public." });
+    } finally { setUploading(false); event.target.value = ""; }
   }
 
   async function saveProject(event: FormEvent) {
@@ -97,6 +111,8 @@ export default function AdminDashboard({ initialData }: { initialData: SiteData 
           <Field label="Hero accent line"><input value={data.heroAccent} onChange={(e) => update("heroAccent", e.target.value)} required/></Field>
           <Field label="Hero introduction" wide><textarea value={data.heroDescription} onChange={(e) => update("heroDescription", e.target.value)} required/></Field>
           <Field label="About you" wide><textarea value={data.about} onChange={(e) => update("about", e.target.value)} required/></Field>
+          <Field label="Public CV" wide><div className="cv-admin-row"><a href={data.cvUrl} target="_blank" rel="noreferrer">View current CV <ArrowUpRight size={15}/></a><label className="admin-ghost"><Upload size={15}/>{uploading ? "Uploading..." : "Upload new CV"}<input type="file" accept="application/pdf" onChange={uploadCv} disabled={uploading}/></label></div></Field>
+          <Field label="Education (one per line: qualification | institution | period | detail)" wide><textarea value={educationText} onChange={(e) => setData((current) => ({...current, education: e.target.value.split("\n").filter(Boolean).map(line => { const [qualification="", institution="", period="", detail=""] = line.split("|").map(v=>v.trim()); return { qualification, institution, period, detail }; })}))}/></Field>
           <Field label="Availability"><input value={data.availability} onChange={(e) => update("availability", e.target.value)}/></Field>
           <Field label="Location"><input value={data.location} onChange={(e) => update("location", e.target.value)}/></Field>
           <Field label="Email"><input type="email" value={data.email} onChange={(e) => update("email", e.target.value)}/></Field>
@@ -124,6 +140,7 @@ export default function AdminDashboard({ initialData }: { initialData: SiteData 
           <div className="project-form-step field-wide"><span>03</span><div><b>Describe the work</b><small>Keep the title and summary clear and concise.</small></div></div>
           <Field label="Project title"><input value={project.title} onChange={(e) => updateProject("title", e.target.value)} required/></Field>
           <Field label="Category"><input value={project.category} onChange={(e) => updateProject("category", e.target.value)} required/></Field>
+          <Field label="Display priority"><input type="number" min="0" max="999" value={project.priority || 0} onChange={(e) => updateProject("priority", Number(e.target.value))}/></Field>
           <Field label="Source/repository URL (optional)" wide><input type="url" placeholder="https://github.com/username/project" value={project.repository || ""} onChange={(e) => updateProject("repository", e.target.value)}/></Field>
           <Field label="One-line summary" wide><input value={project.summary} onChange={(e) => updateProject("summary", e.target.value)} required/></Field>
           <Field label="Project description" wide><textarea value={project.description} onChange={(e) => updateProject("description", e.target.value)} required/></Field>

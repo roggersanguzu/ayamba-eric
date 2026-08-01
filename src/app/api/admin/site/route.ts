@@ -7,7 +7,7 @@ import type { Project, SiteData } from "@/lib/types";
 const editableFields: (keyof SiteData)[] = [
   "name", "role", "eyebrow", "heroTitle", "heroAccent", "heroDescription", "about",
   "location", "availability", "email", "ugandaPhone", "kenyaPhone", "whatsapp", "linkedin",
-  "x", "yearsExperience", "projectsDelivered", "sectorsServed", "skills",
+  "x", "yearsExperience", "projectsDelivered", "sectorsServed", "skills", "cvUrl", "education",
 ];
 
 export async function PUT(request: Request) {
@@ -47,10 +47,11 @@ export async function POST(request: Request) {
     title: project.title.trim(),
     technologies: project.technologies || [],
     createdAt: project.createdAt || new Date().toISOString(),
+    priority: project.priority ?? 100,
   };
 
   try {
-    const saved = await saveSiteData({ ...current, projects: [...current.projects, nextProject] });
+    const saved = await saveSiteData({ ...current, projects: [nextProject, ...current.projects] });
     revalidatePath("/");
     return NextResponse.json({ data: saved, project: nextProject });
   } catch (error) {
