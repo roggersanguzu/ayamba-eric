@@ -68,8 +68,12 @@ test("configured admin can sign in, publish without a website, update, delete an
     .fill(process.env.ADMIN_PASSWORD!);
   await page.getByRole("button", { name: "Enter dashboard" }).click();
   await expect(page).toHaveURL(/\/admin$/, { timeout: 30000 });
-  await page.getByRole("button", { name: "Save & publish profile" }).click();
-  await expect(page.getByRole("status")).toContainText("Profile saved");
+  await page
+    .getByRole("button", { name: "Profile & story", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Save & publish profile" }),
+  ).toBeDisabled();
   await page.setViewportSize({ width: 375, height: 812 });
   expect(
     await page.evaluate(
