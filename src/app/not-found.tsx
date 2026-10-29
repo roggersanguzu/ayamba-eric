@@ -10,6 +10,6 @@ export default function NotFound() {
     <span className="section-index">PAGE NOT FOUND</span>
     <h1 id="not-found-title">This route does not lead anywhere.</h1>
     <p>The page may have moved, or the address may be incomplete. The portfolio and selected work are still available from the main page.</p>
-    <div className="route-state-actions"><Link className="button" href="/">Return to portfolio <ArrowRight size={18}/></Link><Link className="admin-ghost" href="/#work">View selected work</Link></div>
+    <div className="route-state-actions"><Link className="button" href="/">Return to portfolio <ArrowRight size={18}/></Link><Link className="admin-ghost" href="/#projects">View selected work</Link></div>
   </section></main>;
 }

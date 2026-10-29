@@ -21,6 +21,9 @@ export type Service = {
 };
 
 export type SiteData = {
+  profileImage?: string;
+  instagram?: string;
+  facebook?: string;
   name: string;
   shortName: string;
   role: string;

@@ -1,60 +1,105 @@
-import { revalidatePath } from "next/cache";
+﻿import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
-import { getSiteData, saveSiteData } from "@/lib/site-data";
-import type { Project, SiteData } from "@/lib/types";
-
+import { getAdminSiteData, saveSiteData } from "@/lib/site-data";
+import { validProfile, validProject } from "@/lib/validation";
+import { sameOrigin } from "@/lib/request-security";
+import type { SiteData, Project } from "@/lib/types";
 const editableFields: (keyof SiteData)[] = [
-  "name", "role", "eyebrow", "heroTitle", "heroAccent", "heroDescription", "about",
-  "location", "availability", "email", "ugandaPhone", "kenyaPhone", "whatsapp", "linkedin",
-  "x", "yearsExperience", "projectsDelivered", "sectorsServed", "skills", "cvUrl", "education",
+  "profileImage",
+  "instagram",
+  "facebook",
+  "name",
+  "role",
+  "eyebrow",
+  "heroTitle",
+  "heroAccent",
+  "heroDescription",
+  "about",
+  "location",
+  "availability",
+  "email",
+  "ugandaPhone",
+  "kenyaPhone",
+  "whatsapp",
+  "linkedin",
+  "x",
+  "yearsExperience",
+  "projectsDelivered",
+  "sectorsServed",
+  "skills",
+  "cvUrl",
+  "education",
 ];
-
+function invalidate() {
+  revalidateTag("portfolio", { expire: 0 });
+  revalidatePath("/");
+}
 export async function PUT(request: Request) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const updates = (await request.json()) as Partial<SiteData>;
-  const current = await getSiteData();
-  const safeUpdates: Partial<SiteData> = {};
-
-  for (const field of editableFields) {
-    if (updates[field] !== undefined) {
-      // TypeScript cannot preserve the keyed union assignment here.
-      Object.assign(safeUpdates, { [field]: updates[field] });
-    }
-  }
-
+  if (!(await isAdmin()))
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!sameOrigin(request))
+    return NextResponse.json(
+      { error: "Invalid request origin." },
+      { status: 403 },
+    );
+  const updates = await request.json().catch(() => null);
+  const error = validProfile(updates);
+  if (error) return NextResponse.json({ error }, { status: 400 });
   try {
+    const current = await getAdminSiteData();
+    const safeUpdates: Partial<SiteData> = {};
+    for (const field of editableFields)
+      if (updates[field] !== undefined)
+        Object.assign(safeUpdates, { [field]: updates[field] });
     const saved = await saveSiteData({ ...current, ...safeUpdates });
-    revalidatePath("/");
+    invalidate();
     return NextResponse.json({ data: saved });
-  } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to save." }, { status: 500 });
+  } catch {
+    return NextResponse.json(
+      { error: "Unable to save. Check the database connection and try again." },
+      { status: 503 },
+    );
   }
 }
-
 export async function POST(request: Request) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const project = (await request.json()) as Project;
-  const current = await getSiteData();
-
-  if (!project.title?.trim() || !project.url?.trim() || !project.image?.trim()) {
-    return NextResponse.json({ error: "Project title, live URL, and cover image are required." }, { status: 400 });
-  }
-
-  const nextProject: Project = {
-    ...project,
-    id: project.id || crypto.randomUUID(),
-    title: project.title.trim(),
-    technologies: project.technologies || [],
-    createdAt: project.createdAt || new Date().toISOString(),
-    priority: project.priority ?? 1100,
-  };
-
+  if (!(await isAdmin()))
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!sameOrigin(request))
+    return NextResponse.json(
+      { error: "Invalid request origin." },
+      { status: 403 },
+    );
+  const project = await request.json().catch(() => null);
+  const error = validProject(project);
+  if (error) return NextResponse.json({ error }, { status: 400 });
   try {
-    const saved = await saveSiteData({ ...current, projects: [nextProject, ...current.projects] });
-    revalidatePath("/");
-    return NextResponse.json({ data: saved, project: nextProject });
-  } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to save." }, { status: 500 });
+    const current = await getAdminSiteData();
+    const next: Project = {
+      id: crypto.randomUUID(),
+      title: project.title.trim(),
+      summary: project.summary,
+      description: project.description,
+      category: project.category,
+      url: project.url || "",
+      image: project.image || "",
+      technologies: project.technologies,
+      featured: Boolean(project.featured),
+      createdAt: new Date().toISOString(),
+    };
+    const saved = await saveSiteData({
+      ...current,
+      projects: [...current.projects, next],
+    });
+    invalidate();
+    return NextResponse.json({ data: saved, project: next }, { status: 201 });
+  } catch {
+    return NextResponse.json(
+      {
+        error:
+          "Unable to publish. Check the database connection and try again.",
+      },
+      { status: 503 },
+    );
   }
 }

@@ -1,0 +1,88 @@
+﻿export function safeUrl(value: unknown, local = false): value is string {
+  if (typeof value !== "string") return false;
+  if (value === "") return true;
+  if (local && value.startsWith("/") && !value.startsWith("//")) return true;
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" || u.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+function safeImage(value: unknown) {
+  if (typeof value !== "string") return false;
+  if (!value || (value.startsWith("/images/") && !value.includes("..")))
+    return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname === "res.cloudinary.com";
+  } catch {
+    return false;
+  }
+}
+export function validProject(value: unknown): string | null {
+  if (!value || typeof value !== "object") return "Invalid initiative.";
+  const p = value as Record<string, unknown>;
+  for (const key of ["title", "summary", "description", "category"]) {
+    if (
+      typeof p[key] !== "string" ||
+      !(p[key] as string).trim() ||
+      (p[key] as string).length > 10000
+    )
+      return `A valid ${key} is required.`;
+  }
+  if (!safeUrl(p.url ?? "") || !safeImage(p.image ?? ""))
+    return "Use a valid source URL and upload the image or use its Cloudinary URL.";
+  if (
+    !Array.isArray(p.technologies) ||
+    p.technologies.some((t) => typeof t !== "string" || t.length > 200)
+  )
+    return "Context tags must be text.";
+  return null;
+}
+export function validProfile(value: unknown): string | null {
+  if (!value || typeof value !== "object") return "Invalid profile.";
+  const p = value as Record<string, unknown>;
+  if (p.profileImage !== undefined && !safeImage(p.profileImage))
+    return "Upload a portrait or use its Cloudinary image URL.";
+  for (const [key, v] of Object.entries(p)) {
+    if (["projects", "services", "education", "skills"].includes(key)) continue;
+    if (typeof v !== "string" || v.length > 15000)
+      return "Profile fields must be text.";
+  }
+  for (const key of [
+    "linkedin",
+    "x",
+    "instagram",
+    "facebook",
+    "cvUrl",
+    "profileImage",
+  ]) {
+    if (p[key] !== undefined && !safeUrl(p[key], true))
+      return `Invalid ${key} URL.`;
+  }
+  if (
+    p.education !== undefined &&
+    (!Array.isArray(p.education) ||
+      p.education.length > 30 ||
+      p.education.some(
+        (e) =>
+          !e ||
+          typeof e !== "object" ||
+          ["qualification", "institution", "period"].some(
+            (k) => typeof e[k] !== "string",
+          ) ||
+          Object.values(e).some(
+            (v) => typeof v !== "string" || v.length > 5000,
+          ),
+      ))
+  )
+    return "Check the education entries.";
+  if (
+    p.skills !== undefined &&
+    (!Array.isArray(p.skills) ||
+      p.skills.some((s) => typeof s !== "string" || s.length > 200))
+  )
+    return "Areas of focus must be text.";
+  return null;
+}

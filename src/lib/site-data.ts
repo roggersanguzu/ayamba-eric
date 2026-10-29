@@ -1,32 +1,36 @@
-import { unstable_noStore as noStore } from "next/cache";
+﻿import { unstable_cache } from "next/cache";
 import { defaultSiteData } from "./defaults";
 import { getDatabase } from "./db";
 import type { SiteData } from "./types";
-
-const DOCUMENT_ID = "primary";
-
-export async function getSiteData(): Promise<SiteData> {
-  noStore();
+const DOCUMENT_ID = "eric-ayamba";
+export async function getAdminSiteData(): Promise<SiteData> {
   const db = await getDatabase();
-  if (!db) return defaultSiteData;
-
-  const document = await db.collection<SiteData & { _id: string }>("site").findOne({ _id: DOCUMENT_ID });
+  if (!db) throw Error("MongoDB is not configured.");
+  const document = await db
+    .collection<SiteData & { _id: string }>("site")
+    .findOne({ _id: DOCUMENT_ID });
   if (!document) return defaultSiteData;
-
-  const { _id: _ignored, ...data } = document;
-  void _ignored;
-  return { ...defaultSiteData, ...data, education: data.education || defaultSiteData.education, cvUrl: data.cvUrl || defaultSiteData.cvUrl };
+  const { _id, ...data } = document;
+  void _id;
+  return { ...defaultSiteData, ...data };
 }
-
+async function read(): Promise<SiteData> {
+  try {
+    return await getAdminSiteData();
+  } catch {
+    return defaultSiteData;
+  }
+}
+export const getSiteData = unstable_cache(read, ["eric-ayamba-site-v1"], {
+  revalidate: 60,
+  tags: ["portfolio"],
+});
 export async function saveSiteData(data: SiteData): Promise<SiteData> {
-  const nextData = { ...data, updatedAt: new Date().toISOString() };
   const db = await getDatabase();
-  if (!db) throw new Error("MongoDB is not configured. Add MONGODB_URI to your .env file.");
-
-  await db.collection<SiteData & { _id: string }>("site").updateOne(
-    { _id: DOCUMENT_ID },
-    { $set: nextData },
-    { upsert: true },
-  );
+  if (!db) throw Error("MongoDB is not configured.");
+  const nextData = { ...data, updatedAt: new Date().toISOString() };
+  await db
+    .collection<SiteData & { _id: string }>("site")
+    .updateOne({ _id: DOCUMENT_ID }, { $set: nextData }, { upsert: true });
   return nextData;
 }

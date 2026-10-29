@@ -1,24 +1,49 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import {
   credentialsAreValid,
   createSessionToken,
+  syncAdminAccount,
   SESSION_COOKIE,
   sessionCookieOptions,
 } from "@/lib/auth";
-
+import { clientKey, rateLimited, sameOrigin } from "@/lib/request-security";
 export async function POST(request: Request) {
-  const body = (await request.json().catch(() => ({}))) as { email?: string; password?: string };
-
-  if (!credentialsAreValid(body.email || "", body.password || "")) {
+  if (!sameOrigin(request))
+    return NextResponse.json(
+      { error: "Request origin is not allowed." },
+      { status: 403 },
+    );
+  if (rateLimited(`login:${clientKey(request)}`, 10, 600000))
+    return NextResponse.json(
+      { error: "Too many attempts. Please wait ten minutes." },
+      { status: 429 },
+    );
+  const body = await request.json().catch(() => null);
+  if (
+    !body ||
+    typeof body.email !== "string" ||
+    typeof body.password !== "string" ||
+    !credentialsAreValid(body.email, body.password)
+  ) {
     await new Promise((resolve) => setTimeout(resolve, 450));
-    return NextResponse.json({ error: "Email or password is incorrect." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Email or password is incorrect." },
+      { status: 401 },
+    );
   }
-
-  const response = NextResponse.json({ success: true });
-  response.cookies.set(
-    SESSION_COOKIE,
-    createSessionToken((body.email || "").trim().toLowerCase()),
-    sessionCookieOptions,
-  );
-  return response;
+  try {
+    const token = createSessionToken(body.email);
+    await syncAdminAccount();
+    const response = NextResponse.json({ success: true });
+    response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions);
+    return response;
+  } catch {
+    return NextResponse.json(
+      {
+        error:
+          "Sign-in is temporarily unavailable. Check database access and server configuration.",
+      },
+      { status: 503 },
+    );
+  }
 }

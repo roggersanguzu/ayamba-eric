@@ -1,5 +1,12 @@
+import {
+  AboutContent,
+  EducationContent,
+  JournalContent,
+} from "@/components/portfolio-content";
 import Portfolio from "@/components/portfolio";
 import { getSiteData } from "@/lib/site-data";
+
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const data = await getSiteData();
@@ -10,9 +17,11 @@ export default async function Home() {
     jobTitle: data.role,
     description: data.heroDescription,
     email: `mailto:${data.email}`,
-    telephone: data.ugandaPhone,
+    telephone: data.kenyaPhone || data.ugandaPhone,
     url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-    sameAs: [data.linkedin, data.x],
+    sameAs: [data.linkedin, data.x, data.instagram, data.facebook].filter(
+      Boolean,
+    ),
     knowsAbout: data.skills,
     address: { "@type": "PostalAddress", addressRegion: "East Africa" },
   };
@@ -25,7 +34,12 @@ export default async function Home() {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <Portfolio data={data} />
+      <Portfolio
+        data={data}
+        aboutContent={<AboutContent data={data} />}
+        educationContent={<EducationContent data={data} />}
+        journalContent={<JournalContent data={data} />}
+      />
     </>
   );
 }

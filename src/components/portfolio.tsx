@@ -1,60 +1,336 @@
-"use client";
-
-import Image from "next/image";
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+﻿import Image from "next/image";
+import Link from "next/link";
 import type { SiteData } from "@/lib/types";
-import { Accessibility, ArrowRight, ArrowUpRight, Check, Close, Github, Linkedin, Mail, MapPin, Phone, RotateCcw, WhatsApp } from "./icons";
-import ThemeToggle from "./theme-toggle";
+import PortfolioHeader from "./portfolio-header";
+import ContactForm from "./contact-form";
+import ProjectControls from "./project-controls";
+import ScrollReveals from "./scroll-reveals";
+import HeroStories from "./hero-stories";
+import { sources } from "@/lib/defaults";
 
-const nav = [["Projects", "#projects"], ["Profile", "#profile"], ["Expertise", "#expertise"], ["Contact", "#contact"]];
-const projectImportance: Record<string, number> = { "89c639aa-797d-4b15-8acd-5ab70b1b59ac": 1000, "chuu-auction": 950, "arua-city-local-government": 900, "gbv-reporting-support": 850, "arua-smart-waste": 800, "c82b3639-6fed-443c-b9a9-ded9e5bb98cb": 750, "1b0e8220-ec13-469c-8599-6ec2b12ffbfe": 700, "747acf8a-9932-4975-b903-8b00b6b6ee2d": 650, "bus-booking-system": 600, "electronics-business-store": 550 };
-const projectScreenshots: Record<string, string> = { "arua-city-local-government": "/images/projects/arua-city-landing.webp", "arua-smart-waste": "/images/projects/smart-waste-landing.webp", "gbv-reporting-support": "/images/projects/gbv-support-landing.webp", "bus-booking-system": "/images/projects/bus-booking-landing.webp", "electronics-business-store": "/images/projects/electronics-store-landing.webp", "chuu-auction": "/images/projects/chuu-auction-landing.webp" };
-type AccessSettings = { contrast: boolean; text: boolean; readable: boolean; links: boolean; motion: boolean; spacing: boolean };
-const initialAccess: AccessSettings = { contrast: false, text: false, readable: false, links: false, motion: false, spacing: false };
-
-function Header({ data, onAccessibility }: { data: SiteData; onAccessibility: () => void }) {
-  const [open, setOpen] = useState(false);
-  useEffect(()=>{document.body.classList.toggle("portfolio-menu-open",open);const close=(event:KeyboardEvent)=>event.key==="Escape"&&setOpen(false);window.addEventListener("keydown",close);return()=>{document.body.classList.remove("portfolio-menu-open");window.removeEventListener("keydown",close)}},[open]);
-  return <header className="new-header"><div className="new-shell header-row">
-    <a className="new-brand" href="#top"><span>{data.shortName}</span><div><b>{data.name}</b><small>Software & intelligent systems</small></div></a>
-    <nav>{nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
-    <div className="header-tools"><button className="icon-button inclusion-button" onClick={onAccessibility} aria-label="Open inclusivity settings" title="Inclusivity settings"><Accessibility/></button><ThemeToggle/><a className="header-cta" href={`https://wa.me/${data.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent("Hi Roggers, I would like to discuss a project with you.")}`} target="_blank" rel="noreferrer">Contact me <WhatsApp size={16}/></a><button className={`mobile-menu ${open?"is-open":""}`} onClick={() => setOpen(!open)} aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="mobile-navigation"><span/><span/><span/></button></div>
-  </div><button className={`drawer-backdrop ${open?"is-open":""}`} onClick={()=>setOpen(false)} tabIndex={-1} aria-hidden="true"/><nav id="mobile-navigation" className={`mobile-nav ${open?"is-open":""}`} aria-hidden={!open}>{nav.map(([label, href],index) => <a key={href} href={href} tabIndex={open?0:-1} style={{"--menu-index":index} as CSSProperties} onClick={() => setOpen(false)}><small>0{index+1}</small><span>{label}</span><ArrowRight/></a>)}</nav></header>;
-}
-
-function Hero({ data }: { data: SiteData }) {
-  return <section className="new-hero new-shell" id="top">
-    <div className="hero-copy reveal"><p className="hero-kicker">{data.eyebrow}</p><h1>{data.heroTitle}<em>{data.heroAccent}</em></h1><p className="hero-lede">{data.heroDescription}</p><div className="hero-actions"><a className="primary-action" href="#projects">See my work <ArrowRight/></a><a className="text-action" href={data.cvUrl} download>Download CV <ArrowUpRight/></a></div><div className="hero-proof"><div><b>{data.projectsDelivered}</b><span>projects delivered</span></div><div><b>{data.yearsExperience}</b><span>years building</span></div><div><b>{data.sectorsServed}</b><span>sectors served</span></div></div></div>
-    <div className="portrait-stage reveal"><div className="portrait-circle"><Image src="/images/Profile_Anguzu.webp" alt={`${data.name}, software developer`} fill priority quality={82} sizes="(max-width: 800px) 82vw, 38vw"/></div><div className="portrait-status"><i/><span>Roggers Anguzu</span><b>Software developer</b></div></div>
-  </section>;
-}
-
-function AccessPanel({ open, settings, onChange, onClose }: { open: boolean; settings: AccessSettings; onChange: (next: AccessSettings) => void; onClose: () => void }) {
-  if (!open) return null;
-  const options: [keyof AccessSettings, string, string][] = [["contrast","Higher contrast","Strengthen text and boundaries"],["text","Larger text","Increase the site’s base type size"],["readable","Readable font","Use a familiar system typeface"],["links","Highlight links","Underline interactive text"],["motion","Reduce motion","Stop decorative movement"],["spacing","More spacing","Give paragraphs more breathing room"]];
-  return <><button className="access-backdrop" onClick={onClose} aria-label="Close inclusivity settings"/><aside className="access-panel" role="dialog" aria-modal="true" aria-labelledby="access-title"><div className="access-panel-head"><div><span className="section-index">INCLUSIVE EXPERIENCE</span><h2 id="access-title">Inclusivity settings</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><Close/></button></div><p className="access-intro">Choose how this portfolio looks and moves. Your preferences stay on this device.</p><div className="access-options">{options.map(([key,label,detail])=><button key={key} className={settings[key]?"active":""} aria-pressed={settings[key]} onClick={()=>onChange({...settings,[key]:!settings[key]})}><span><b>{label}</b><small>{detail}</small></span>{settings[key]?<Check/>:<i/>}</button>)}</div><button className="access-reset" onClick={()=>onChange(initialAccess)}><RotateCcw size={16}/> Reset preferences</button></aside></>;
-}
-
-function Projects({ data }: { data: SiteData }) {
-  const projects = useMemo(() => [...data.projects].sort((a,b) => (b.priority ?? projectImportance[b.id] ?? 1100)-(a.priority ?? projectImportance[a.id] ?? 1100) || +new Date(b.createdAt)-+new Date(a.createdAt)), [data.projects]);
-  return <section className="projects-section" id="projects"><div className="new-shell"><div className="section-heading reveal"><div><span>01 / Selected work</span><h2>Systems you can open,<br/>use and evaluate.</h2></div><p>These are working products, not concept art. Each one responds to a real operational or public need.</p></div><div className="project-grid">{projects.map((p, i) => <article className={`new-project reveal ${i === 0 ? "project-lead" : ""}`} key={p.id}><a className="project-visual" href={p.url} target="_blank" rel="noreferrer"><Image src={projectScreenshots[p.id] || p.image || "/images/projects/arua-city-landing.webp"} alt={`${p.title} landing page`} fill quality={76} priority={i < 2} sizes={i===0 ? "(max-width: 800px) 100vw, 65vw" : "(max-width: 800px) 100vw, 45vw"}/><span className="project-number">{String(i+1).padStart(2,"0")}</span><span className="view-project">View live project <ArrowUpRight/></span></a><div className="project-info"><div className="project-meta"><span>{p.category}</span><span>Live product</span></div><h3><a href={p.url} target="_blank" rel="noreferrer">{p.title}</a></h3><p className="project-summary">{p.summary}</p><p>{p.description}</p><div className="project-foot"><div>{p.technologies.map(t => <span key={t}>{t}</span>)}</div>{p.repository && <a href={p.repository} target="_blank" rel="noreferrer" aria-label="View source code"><Github/></a>}</div></div></article>)}</div></div></section>;
-}
-
-function Profile({ data }: { data: SiteData }) {
-  return <section className="profile-section new-shell" id="profile"><div className="section-heading reveal"><div><span>02 / Profile</span><h2>Clear thinking.<br/>Useful software.</h2></div><p>A concise view of who I am, what I know, and how I work.</p></div><div className="profile-layout"><aside className="profile-aside reveal"><div className="mini-portrait"><Image src="/images/Profile_Anguzu.webp" alt="Roggers Anguzu" fill quality={80} sizes="300px"/></div><h3>{data.name}</h3><p>{data.role}</p><a className="primary-action" href={data.cvUrl} download>Download my CV <ArrowUpRight/></a><div className="profile-links"><a href={data.linkedin} target="_blank" rel="noreferrer"><Linkedin/> LinkedIn</a><a href={`mailto:${data.email}`}><Mail/> Email</a><span><MapPin/> {data.location}</span></div></aside><div className="profile-content reveal"><div className="profile-block"><span>About</span><p className="about-copy">{data.about}</p></div><div className="profile-block"><span>Education</span><div className="education-list">{data.education.map((item, i) => <article key={`${item.qualification}-${i}`}><small>{item.period}</small><h3>{item.qualification}</h3><b>{item.institution}</b>{item.detail && <p>{item.detail}</p>}</article>)}</div></div><div className="profile-block"><span>Technical toolkit</span><div className="skill-list">{data.skills.map(skill => <span key={skill}>{skill}</span>)}</div></div></div></div></section>;
-}
-
-function Expertise({ data }: { data: SiteData }) { return <section className="expertise-section" id="expertise"><div className="new-shell"><div className="section-heading light reveal"><div><span>03 / What I deliver</span><h2>Engineering shaped<br/>around outcomes.</h2></div><p>From first brief to a maintainable product in the hands of real users.</p></div><div className="expertise-grid">{data.services.map((s,i)=><article className="expertise-card reveal" key={s.title}><span>0{i+1}</span><h3>{s.title}</h3><p>{s.description}</p><ul>{s.capabilities.map(c=><li key={c}>{c}</li>)}</ul></article>)}</div></div></section> }
-
-function Contact({ data }: { data: SiteData }) { return <section className="new-contact new-shell reveal" id="contact"><span>04 / Get in touch</span><h2>Let’s talk about<br/><em>what you’re building.</em></h2><p>Send me a short note about the idea, the people it is for, and what you need help with.</p><div className="contact-actions"><a className="primary-action" href={`https://wa.me/${data.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent("Hi Roggers, I would like to discuss a project with you.")}`} target="_blank" rel="noreferrer">Contact me <WhatsApp/></a><a href={`mailto:${data.email}`}><Mail/> Email</a><a href={`tel:${data.ugandaPhone}`}><Phone/> Call Uganda</a></div></section> }
-
-function Footer({ data }: { data: SiteData }) { return <footer className="new-footer"><div className="new-shell footer-main"><div><a className="footer-brand" href="#top"><span>{data.shortName}</span><b>{data.name}</b></a><p>Software development, linguistic data science, and practical systems built in East Africa.</p></div><nav aria-label="Footer navigation">{nav.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav><div className="footer-connect"><span>Connect</span><a href={data.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight/></a><a href={`mailto:${data.email}`}>Email <ArrowUpRight/></a><a href={`https://wa.me/${data.whatsapp.replace(/\D/g,"")}`} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight/></a></div></div><div className="new-shell footer-bottom"><span>© {new Date().getFullYear()} {data.name}. All rights reserved.</span><span>Built with care in East Africa.</span><a href="/admin/login">Admin</a></div></footer> }
-
-export default function Portfolio({ data }: { data: SiteData }) {
-  const [accessOpen, setAccessOpen] = useState(false);
-  const [access, setAccess] = useState<AccessSettings>(()=>{if(typeof window==="undefined")return initialAccess;try{const saved=localStorage.getItem("portfolio-access");return saved?{...initialAccess,...JSON.parse(saved)}:initialAccess}catch{return initialAccess}});
-  useEffect(()=>{const root=document.documentElement;root.dataset.contrast=access.contrast?"high":"normal";root.dataset.textSize=access.text?"large":"normal";root.dataset.readable=String(access.readable);root.dataset.links=access.links?"highlight":"normal";root.dataset.motion=access.motion?"reduce":"normal";root.dataset.spacing=access.spacing?"spacious":"normal";localStorage.setItem("portfolio-access",JSON.stringify(access))},[access]);
-  useEffect(()=>{const close=(event:KeyboardEvent)=>event.key==="Escape"&&setAccessOpen(false);window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[]);
-  useEffect(()=>{const observer=new IntersectionObserver(entries=>entries.forEach(e=>e.isIntersecting&&e.target.classList.add("is-visible")),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));return()=>observer.disconnect()},[]);
-  return <main className="portfolio-new"><Header data={data} onAccessibility={()=>setAccessOpen(true)}/><AccessPanel open={accessOpen} settings={access} onChange={setAccess} onClose={()=>setAccessOpen(false)}/><Hero data={data}/><Projects data={data}/><Profile data={data}/><Expertise data={data}/><Contact data={data}/><Footer data={data}/></main>;
+const Arrow = () => <span aria-hidden="true">↗</span>;
+export default function Portfolio({
+  data,
+  aboutContent,
+  educationContent,
+  journalContent,
+}: {
+  data: SiteData;
+  aboutContent: React.ReactNode;
+  educationContent: React.ReactNode;
+  journalContent: React.ReactNode;
+}) {
+  const projects = [...data.projects].sort(
+    (a, b) => Number(b.featured) - Number(a.featured),
+  );
+  const socials = [
+    ["LinkedIn", data.linkedin],
+    ["Instagram", data.instagram],
+    ["Facebook", data.facebook],
+    ["X / Twitter", data.x],
+    [
+      "WhatsApp",
+      data.whatsapp
+        ? `https://wa.me/${data.whatsapp.replace(/\D/g, "")}`
+        : undefined,
+    ],
+  ].filter(([, url]) => url);
+  return (
+    <>
+      <ScrollReveals />
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <PortfolioHeader
+        socials={{
+          linkedin: data.linkedin,
+          instagram: data.instagram,
+          facebook: data.facebook,
+          x: data.x,
+          email: data.email,
+          phone: data.kenyaPhone || data.ugandaPhone,
+        }}
+      />
+      <main id="main">
+        <section className="hero section-shell" id="home">
+          <div className="hero-copy">
+            <p className="overline">
+              <span className="live-dot" /> EDUCATION · LEADERSHIP · COMMUNITY
+            </p>
+            <h1>
+              {data.heroTitle}
+              <br />
+              <em>{data.heroAccent}</em>
+            </h1>
+            <p className="hero-intro">{data.heroDescription}</p>
+            <div className="hero-actions">
+              <a className="button" href="#projects">
+                Explore my work <Arrow />
+              </a>
+              <a className="text-link" href="#about">
+                A little about me <span>↓</span>
+              </a>
+            </div>
+            <HeroStories
+              stories={projects
+                .filter((p) => p.featured)
+                .slice(0, 3)
+                .map(({ id, title, summary, url }) => ({
+                  id,
+                  title,
+                  summary,
+                  url,
+                }))}
+            />
+          </div>
+          <figure className="hero-portrait portrait-orbit">
+            <div className="portrait-halo" aria-hidden="true" />
+            <div className="portrait-disc">
+              <Image
+                src={data.profileImage || "/images/eric-profile.webp"}
+                alt="Eric Ayamba"
+                fill
+                priority
+                fetchPriority="high"
+                sizes="(max-width: 760px) 82vw, 440px"
+                className="portrait-image"
+              />
+            </div>
+            <figcaption>
+              <span className="live-dot" />
+              <span>
+                Eric Ayamba
+                <br />
+                <b>People. Purpose. Possibility.</b>
+              </span>
+            </figcaption>
+            <a
+              className="portrait-social"
+              href={data.instagram}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Follow the journey: Eric on Instagram"
+            >
+              Follow the journey <Arrow />
+            </a>
+          </figure>
+        </section>
+        <div className="belief-strip">
+          <div className="section-shell">
+            <span>A BELIEF THAT GUIDES MY WORK</span>
+            <p>
+              Every child deserves the opportunity <em>to become.</em>
+            </p>
+            <span aria-hidden="true">✳</span>
+          </div>
+        </div>
+        {aboutContent}
+        <section
+          className="impact-section"
+          aria-label="Documented community impact"
+        >
+          <div className="section-shell impact-grid">
+            <div>
+              <span className="overline">SMALL BEGINNINGS. REAL PEOPLE.</span>
+              <h2>
+                Purpose,
+                <br />
+                <em>put into practice.</em>
+              </h2>
+            </div>
+            <a href={sources.impact} target="_blank" rel="noreferrer">
+              <strong>
+                {data.yearsExperience}
+                <span>↗</span>
+              </strong>
+              <b>Learners at Jasper</b>
+              <small>End of 2025 · USIU-Africa report</small>
+            </a>
+            <a href={sources.giveback} target="_blank" rel="noreferrer">
+              <strong>
+                {data.projectsDelivered}
+                <span>↗</span>
+              </strong>
+              <b>Pupils in the give-back programme</b>
+              <small>Community learning centre · USIU-Africa</small>
+            </a>
+            <a href={sources.launch} target="_blank" rel="noreferrer">
+              <strong>
+                {data.sectorsServed}
+                <span>↗</span>
+              </strong>
+              <b>A new chapter for Nyairongo</b>
+              <small>Jasper Primary School officially opens</small>
+            </a>
+          </div>
+        </section>
+        <section className="projects-section section-shell" id="projects">
+          <div className="section-label">
+            <span>02 / WORK THAT MATTERS</span>
+            <span>COMMUNITY IN ACTION</span>
+          </div>
+          <div className="section-heading">
+            <h2>
+              Ideas are a beginning.
+              <br />
+              <em>Impact is the work.</em>
+            </h2>
+            <p>
+              Education initiatives, community service and the people at the
+              heart of it all.
+            </p>
+          </div>
+          <ProjectControls
+            categories={[...new Set(data.projects.map((p) => p.category))]}
+            total={projects.length}
+          />
+          <div className="project-grid">
+            {projects.map((project, index) => (
+              <article
+                className={`initiative ${project.image ? "has-photo" : ""}`}
+                key={project.id}
+                data-category={project.category}
+                data-search={`${project.title} ${project.summary} ${project.description}`.toLowerCase()}
+              >
+                {project.image ? (
+                  <div className="initiative-photo">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      sizes="(max-width: 760px) 100vw, 55vw"
+                    />
+                  </div>
+                ) : (
+                  <div className="initiative-card-header">
+                    <span
+                      className={
+                        "category-badge category-" +
+                        project.category.toLowerCase()
+                      }
+                    >
+                      {project.category}
+                    </span>
+                    <span className="initiative-number">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                )}
+                <div className="initiative-content">
+                  <div className="initiative-meta">
+                    <span>
+                      {project.featured
+                        ? "Featured initiative"
+                        : "Community story"}
+                    </span>
+                    <span>
+                      {project.technologies[2] || project.technologies[0]}
+                    </span>
+                  </div>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                  <details>
+                    <summary>
+                      Explore this initiative <span>+</span>
+                    </summary>
+                    <div className="initiative-details">
+                      <p>{project.description}</p>
+                      <div className="project-tags">
+                        {project.technologies.map((tag) => (
+                          <span key={tag}>{tag}</span>
+                        ))}
+                      </div>
+                      {project.url && (
+                        <a
+                          href={project.url}
+                          className="text-link"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Read the source story <Arrow />
+                        </a>
+                      )}
+                    </div>
+                  </details>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="empty-results" id="project-empty" hidden>
+            <h3>No matching initiatives</h3>
+            <p>Try another search or category.</p>
+          </div>
+          <p className="source-note">
+            A selection of publicly documented work. Individual stories link to
+            their sources; Jasper programmes form part of the school’s wider
+            work.
+          </p>
+        </section>
+        {educationContent}
+        {journalContent}
+        <section className="contact-section" id="contact">
+          <div className="section-shell">
+            <div className="section-label">
+              <span>05 / THE NEXT CHAPTER</span>
+              <span>LET’S CONNECT</span>
+            </div>
+            <div className="contact-layout">
+              <div>
+                <span className="overline">
+                  <span className="live-dot" />
+                  {data.availability}
+                </span>
+                <h2>
+                  Good things begin
+                  <br />
+                  <em>with a conversation.</em>
+                </h2>
+                <p>
+                  Have an idea for education, a community partnership, or a
+                  conversation about shared impact? I’d love to hear from you.
+                </p>
+                {data.email && (
+                  <a className="contact-email" href={`mailto:${data.email}`}>
+                    {data.email} <Arrow />
+                  </a>
+                )}
+                <div className="social-links">
+                  {socials.map(([label, url]) => (
+                    <a href={url} key={label} target="_blank" rel="noreferrer">
+                      {label} <Arrow />
+                    </a>
+                  ))}
+                </div>
+                {(data.kenyaPhone || data.ugandaPhone) && (
+                  <a href={`tel:${data.kenyaPhone || data.ugandaPhone}`}>
+                    {data.kenyaPhone || data.ugandaPhone}
+                  </a>
+                )}
+              </div>
+              <ContactForm />
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="site-footer section-shell">
+        <Link className="wordmark" href="/#home">
+          eric ayamba<span>.</span>
+        </Link>
+        <p>People. Purpose. Possibility.</p>
+        <div>
+          <span>
+            © {new Date().getFullYear()} Eric Ayamba. All rights reserved.
+          </span>
+          <Link
+            className="footer-login"
+            href="/admin/login"
+            aria-label="Studio access: Administrator sign-in"
+          >
+            Studio access
+          </Link>
+          <a href="#home">Back to top ↑</a>
+        </div>
+      </footer>
+    </>
+  );
 }

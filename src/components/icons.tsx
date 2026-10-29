@@ -218,3 +218,7 @@ export const serviceIcons: Record<
   chart: Chart,
   globe: Globe,
 };
+export const Instagram = (props: IconProps) => <IconBase {...props}><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></IconBase>;
+export const Facebook = (props: IconProps) => <IconBase {...props}><path d="M14 21v-8h3l.5-4H14V7c0-1 .3-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8"/></IconBase>;
+export const Eye = (props: IconProps) => <IconBase {...props}><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></IconBase>;
+export const EyeOff = (props: IconProps) => <IconBase {...props}><path d="m3 3 18 18M10.6 5.1A11 11 0 0 1 12 5c6.5 0 10 7 10 7a20 20 0 0 1-3 3.7M6.5 6.5A21 21 0 0 0 2 12s3.5 7 10 7c1.9 0 3.5-.6 5-1.5M10 10a3 3 0 0 0 4 4"/></IconBase>;
