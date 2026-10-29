@@ -16,7 +16,7 @@ export function AboutContent({ data }: { data: SiteData }) {
             <em>Human beginnings.</em>
           </h2>
           <p className="large-copy">
-            The most meaningful work begins with listening to a community — and
+            The most meaningful work begins with listening to a community and
             believing in what it can become.
           </p>
           <a

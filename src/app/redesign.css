@@ -1,17 +1,18 @@
 ﻿/* Eric Ayamba · expressive colour, accessible themes, purposeful motion. */
 :root {
-  --paper: #faf9f6;
-  --ink: #172440;
-  --muted: #58637b;
-  --line: #dfe2eb;
-  --accent: #7051d7;
+  color-scheme: light;
+  --paper: #fcfaf6;
+  --ink: #183b3a;
+  --muted: #526968;
+  --line: #dce7e3;
+  --accent: #16756c;
   --accent-ink: #fff;
   --panel: #fff;
-  --soft: #f0eef8;
-  --brand: #6644cc;
+  --soft: #edf5f1;
+  --brand: #126b63;
   --brand-contrast: #fff;
-  --nav-bg: #faf9f6ed;
-  --shadow: 0 15px 55px #1724400b;
+  --nav-bg: #fcfaf6ed;
+  --shadow: 0 15px 55px #183b3a0b;
   --gradient: linear-gradient(
     135deg,
     #f5a54e,
@@ -253,27 +254,23 @@ h2 em {
   padding: 6px 12px;
 }
 .impact-section {
-  background: #1c2442;
-  color: #f4f2ff;
+  background: var(--soft);
+  color: var(--ink);
   position: relative;
 }
-.impact-grid .overline {
-  color: #cebbff;
+.impact-grid .overline,
+.impact-grid strong span,
+.impact-grid h2 em {
+  color: var(--brand);
 }
 .impact-grid strong {
-  color: #fff;
-}
-.impact-grid strong span {
-  color: #c6b4ff;
+  color: var(--ink);
 }
 .impact-grid small {
-  color: #c0c6dd;
-}
-.impact-grid h2 em {
-  color: #cfbdff;
+  color: var(--muted);
 }
 .impact-grid > a {
-  border-color: #ffffff26;
+  border-color: var(--line);
 }
 .section-heading {
   align-items: center;
@@ -799,6 +796,15 @@ h2 em {
   }
 }
 /* Keep continuous decorative motion off the idle page; animate on deliberate hover. */
-.portrait-halo:before{animation-play-state:paused}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.portrait-orbit:hover .portrait-halo:before{animation-play-state:running}}
-.initiative[hidden],.empty-results[hidden]{display:none!important}
+.portrait-halo:before {
+  animation-play-state: paused;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portrait-orbit:hover .portrait-halo:before {
+    animation-play-state: running;
+  }
+}
+.initiative[hidden],
+.empty-results[hidden] {
+  display: none !important;
+}
