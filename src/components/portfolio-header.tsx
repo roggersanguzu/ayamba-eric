@@ -4,17 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import ThemeToggle from "./theme-toggle";
 import InclusivityControls from "./inclusivity-controls";
-import {
-  Linkedin,
-  Instagram,
-  Facebook,
-  XIcon,
-  Mail,
-  Phone,
-  Menu,
-  Close,
-  ArrowUpRight,
-} from "./icons";
+import SocialsDropdown from "./socials-dropdown";
+import { Mail, Phone, Menu, Close, ArrowUpRight } from "./icons";
 const navigation = [
   ["Home", "home"],
   ["About", "about"],
@@ -46,7 +37,7 @@ export default function PortfolioHeader({ socials }: { socials: Socials }) {
       .querySelectorAll("main section[id]")
       .forEach((node) => observer.observe(node));
     const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenu(false);
+      if (event.key === "Escape" && !event.defaultPrevented) setMenu(false);
     };
     document.addEventListener("keydown", escape);
     return () => {
@@ -82,29 +73,7 @@ export default function PortfolioHeader({ socials }: { socials: Socials }) {
               {label}
             </a>
           ))}
-          <div className="nav-socials" aria-label="Eric's social profiles">
-            {(
-              [
-                ["LinkedIn", socials.linkedin, Linkedin],
-                ["Instagram", socials.instagram, Instagram],
-                ["Facebook", socials.facebook, Facebook],
-                ["X / Twitter", socials.x, XIcon],
-              ] as const
-            )
-              .filter(([, url]) => url)
-              .map(([label, url, Icon]) => (
-                <a
-                  key={label}
-                  href={url}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  title={label}
-                >
-                  <Icon size={16} />
-                </a>
-              ))}
-          </div>
+          <SocialsDropdown socials={socials} />
           <div className="mobile-nav-contact">
             <a href={`mailto:${socials.email}`}>
               <Mail size={15} />

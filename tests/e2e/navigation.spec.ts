@@ -11,6 +11,13 @@ test("mobile navigation retains inclusivity controls, social links and public co
   const nav = page.getByRole("navigation", { name: "Main navigation" });
   await expect(
     nav.getByRole("link", { name: "LinkedIn", exact: true }),
+  ).not.toBeVisible();
+  await nav.getByRole("button", { name: "Socials", exact: true }).click();
+  await expect(
+    nav.getByRole("group", { name: "Eric's social profiles" }),
+  ).toBeVisible();
+  await expect(
+    nav.getByRole("link", { name: "LinkedIn", exact: true }),
   ).toHaveAttribute("href", "https://www.linkedin.com/in/ericayamba");
   await expect(
     nav.getByRole("link", { name: "Instagram", exact: true }),
@@ -27,6 +34,10 @@ test("mobile navigation retains inclusivity controls, social links and public co
   await expect(
     nav.getByRole("link", { name: "+254711567652" }),
   ).toHaveAttribute("href", "tel:+254711567652");
+  await page.keyboard.press("Escape");
+  await expect(
+    nav.getByRole("button", { name: "Socials", exact: true }),
+  ).toHaveAttribute("aria-expanded", "false");
   await page.keyboard.press("Escape");
   await expect(nav).not.toBeVisible();
   expect(
