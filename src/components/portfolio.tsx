@@ -6,6 +6,7 @@ import ContactForm from "./contact-form";
 import ProjectControls from "./project-controls";
 import ScrollReveals from "./scroll-reveals";
 import HeroStories from "./hero-stories";
+import WorkContent from "./work-content";
 import { sources } from "@/lib/defaults";
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
@@ -64,7 +65,7 @@ export default function Portfolio({
             </h1>
             <p className="hero-intro">{data.heroDescription}</p>
             <div className="hero-actions">
-              <a className="button" href="#projects">
+              <a className="button" href="#work">
                 Explore my work <Arrow />
               </a>
               <a className="text-link" href="#about">
@@ -164,9 +165,10 @@ export default function Portfolio({
             </a>
           </div>
         </section>
+        <WorkContent />
         <section className="projects-section section-shell" id="projects">
           <div className="section-label">
-            <span>02 / WORK THAT MATTERS</span>
+            <span>03 / WORK THAT MATTERS</span>
             <span>COMMUNITY IN ACTION</span>
           </div>
           <div className="section-heading">
@@ -271,7 +273,7 @@ export default function Portfolio({
         <section className="contact-section" id="contact">
           <div className="section-shell">
             <div className="section-label">
-              <span>05 / THE NEXT CHAPTER</span>
+              <span>06 / THE NEXT CHAPTER</span>
               <span>LET’S CONNECT</span>
             </div>
             <div className="contact-layout">

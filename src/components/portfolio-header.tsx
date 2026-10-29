@@ -9,6 +9,7 @@ import { Mail, Phone, Menu, Close, ArrowUpRight } from "./icons";
 const navigation = [
   ["Home", "home"],
   ["About", "about"],
+  ["Work", "work"],
   ["Projects", "projects"],
   ["Education", "education"],
   ["Journal", "journal"],

@@ -60,7 +60,7 @@ export function EducationContent({ data }: { data: SiteData }) {
     <section className="education-section" id="education">
       <div className="section-shell">
         <div className="section-label">
-          <span>03 / ALWAYS A LEARNER</span>
+          <span>04 / ALWAYS A LEARNER</span>
           <span>EDUCATION & GROWTH</span>
         </div>
         <div className="education-layout">
@@ -107,7 +107,7 @@ export function JournalContent({ data }: { data: SiteData }) {
   return (
     <section className="journal-section section-shell" id="journal">
       <div className="section-label">
-        <span>04 / STORIES FROM THE JOURNEY</span>
+        <span>05 / STORIES FROM THE JOURNEY</span>
         <span>IN THE SPOTLIGHT</span>
       </div>
       <div className="section-heading">

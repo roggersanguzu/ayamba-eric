@@ -32,7 +32,7 @@ export default function ScrollReveals() {
     );
     document
       .querySelectorAll<HTMLElement>(
-        ".about-layout > div, .impact-grid > *, .initiative, .education-timeline article, .journal-grid > a, .contact-layout > *",
+        ".about-layout > div, .impact-grid > *, .work-entry, .work-highlights > article, .initiative, .education-timeline article, .journal-grid > a, .contact-layout > *",
       )
       .forEach((node, index) => {
         node.style.setProperty(
