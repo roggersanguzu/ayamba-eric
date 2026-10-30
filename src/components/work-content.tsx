@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   workExperience,
   leadershipExperience,
@@ -74,7 +75,7 @@ export default function WorkContent() {
               open={index < 2}
             />
           ))}
-          <h3 className="work-group-title work-leadership-title">
+          <h3 id="leadership" className="work-group-title work-leadership-title">
             Leadership experience <span>02 / Serving others</span>
           </h3>
           {leadershipExperience.map((item) => (
@@ -95,7 +96,8 @@ export default function WorkContent() {
       </div>
       <div className="work-highlights">
         {professionalHighlights.map((group) => (
-          <article key={group.title}>
+          <article id={({ "Professional certifications": "certifications", "Awards & recognition": "awards", "Conferences & gatherings": "conferences" } as Record<string, string>)[group.title]} key={group.title}>
+            {group.title === "Awards & recognition" && <div className="recognition-photo"><Image src="/images/journey/award-presentation.webp" alt="Eric receiving an award at a USIU-Africa event" width={1000} height={667} sizes="(max-width: 760px) 90vw, 30vw" /></div>}
             <h3>{group.title}</h3>
             <ul>
               {group.items.map((item) => (

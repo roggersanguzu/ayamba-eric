@@ -5,6 +5,8 @@ import PortfolioHeader from "./portfolio-header";
 import ContactForm from "./contact-form";
 import ProjectControls from "./project-controls";
 import ScrollReveals from "./scroll-reveals";
+import JourneyGallery from "./journey-gallery";
+import HeroIntroduction from "./hero-introduction";
 import HeroStories from "./hero-stories";
 import WorkContent from "./work-content";
 import { sources } from "@/lib/defaults";
@@ -21,7 +23,7 @@ export default function Portfolio({
   educationContent: React.ReactNode;
   journalContent: React.ReactNode;
 }) {
-  const projects = [...data.projects].sort(
+  const projects = data.projects.map(project => ({ ...project, image: project.image || (project.id === "baobab-ambassador" ? "/images/journey/baobab-team.webp" : undefined) })).sort(
     (a, b) => Number(b.featured) - Number(a.featured),
   );
   const socials = [
@@ -63,7 +65,7 @@ export default function Portfolio({
               <br />
               <em>{data.heroAccent}</em>
             </h1>
-            <p className="hero-intro">{data.heroDescription}</p>
+            <HeroIntroduction description={data.heroDescription} about={data.about} skills={data.skills} />
             <div className="hero-actions">
               <a className="button" href="#work">
                 Explore my work <Arrow />
@@ -270,6 +272,7 @@ export default function Portfolio({
         </section>
         {educationContent}
         {journalContent}
+        <JourneyGallery />
         <section className="contact-section" id="contact">
           <div className="section-shell">
             <div className="section-label">

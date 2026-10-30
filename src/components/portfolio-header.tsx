@@ -5,15 +5,21 @@ import Image from "next/image";
 import ThemeToggle from "./theme-toggle";
 import InclusivityControls from "./inclusivity-controls";
 import SocialsDropdown from "./socials-dropdown";
-import { Mail, Phone, Menu, Close, ArrowUpRight } from "./icons";
-const navigation = [
-  ["Home", "home"],
-  ["About", "about"],
-  ["Work", "work"],
-  ["Projects", "projects"],
-  ["Education", "education"],
-  ["Journal", "journal"],
-  ["Contact", "contact"],
+import NavigationGroup from "./navigation-group";
+import { Mail, Phone, Menu, Close } from "./icons";
+const portfolioItems = [
+  { label: "Work Experience", id: "work", detail: "My professional journey" },
+  { label: "Leadership", id: "leadership", detail: "Representation & service" },
+  { label: "Certifications", id: "certifications", detail: "Professional learning" },
+  { label: "Awards", id: "awards", detail: "Recognition along the way" },
+  { label: "Conferences", id: "conferences", detail: "Ideas across borders" },
+  { label: "Download CV", id: "cv", detail: "The full story / PDF", download: true },
+];
+const journeyItems = [
+  { label: "About", id: "about", detail: "The person behind the purpose" },
+  { label: "Education", id: "education", detail: "Learning & growth" },
+  { label: "Journal", id: "journal", detail: "Stories & perspectives" },
+  { label: "In the Field", id: "gallery", detail: "A community photo journal" },
 ];
 type Socials = {
   linkedin: string;
@@ -35,7 +41,7 @@ export default function PortfolioHeader({ socials }: { socials: Socials }) {
       { rootMargin: "-15% 0px -60% 0px" },
     );
     document
-      .querySelectorAll("main section[id]")
+      .querySelectorAll("main section[id], #leadership, #certifications, #awards, #conferences")
       .forEach((node) => observer.observe(node));
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape" && !event.defaultPrevented) setMenu(false);
@@ -64,36 +70,11 @@ export default function PortfolioHeader({ socials }: { socials: Socials }) {
           aria-label="Main navigation"
           className={menu ? "main-nav is-open" : "main-nav"}
         >
-          {navigation.map(([label, id]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              aria-current={active === id ? "location" : undefined}
-              onClick={() => setMenu(false)}
-            >
-              {label}
-            </a>
-          ))}
-          <a
-            className="nav-cv"
-            href="/Eric%20Ayamba-CV.pdf"
-            download="Eric Ayamba-CV.pdf"
-          >
-            Download CV
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5" />
-            </svg>
-          </a>
+          <a href="#home" aria-current={active === "home" ? "location" : undefined} onClick={() => setMenu(false)}>Home</a>
+          <NavigationGroup label="My Journey" id="journey-navigation" items={journeyItems} active={active} onNavigate={() => setMenu(false)} />
+          <NavigationGroup label="Work Portfolio" id="portfolio-navigation" items={portfolioItems} active={active} onNavigate={() => setMenu(false)} />
+          <a href="#projects" aria-current={active === "projects" ? "location" : undefined} onClick={() => setMenu(false)}>Projects</a>
+          <a href="#contact" aria-current={active === "contact" ? "location" : undefined} onClick={() => setMenu(false)}>Contact</a>
           <SocialsDropdown socials={socials} />
           <div className="mobile-nav-contact">
             <a href={`mailto:${socials.email}`}>
@@ -120,9 +101,6 @@ export default function PortfolioHeader({ socials }: { socials: Socials }) {
             {menu ? <Close size={21} /> : <Menu size={21} />}
           </button>
         </div>
-        <a className="nav-cta" href="#contact">
-          Let's connect <ArrowUpRight size={17} />
-        </a>
       </div>
     </header>
   );

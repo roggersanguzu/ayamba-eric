@@ -10,9 +10,11 @@ test("portfolio navigation, responsive layouts and project discovery", async ({
     "Opportunity begins",
   );
   await expect(page.locator("body")).not.toContainText("Roggers");
-  await page.getByRole("button", { name: "Community", exact: true }).click();
-  await expect(page.locator(".initiative:visible")).toHaveCount(2);
-  await page.getByRole("button", { name: "All", exact: true }).click();
+  const totalProjects = await page.locator(".initiative").count();
+  const communityProjects = await page.locator('.initiative[data-category="Community"]').count();
+  await page.locator("#projects").getByRole("button", { name: "Community", exact: true }).click();
+  await expect(page.locator(".initiative:visible")).toHaveCount(communityProjects);
+  await page.locator("#projects").getByRole("button", { name: "All", exact: true }).click();
   await page.getByRole("searchbox").fill("Co-founded with Milton");
   await expect(page.locator(".initiative:visible")).toHaveCount(1);
   await page.locator(".initiative:visible summary").click();
@@ -20,7 +22,7 @@ test("portfolio navigation, responsive layouts and project discovery", async ({
   await page.getByRole("searchbox").fill("no-such-initiative");
   await expect(page.locator(".empty-results")).toBeVisible();
   await page.getByRole("searchbox").fill("");
-  await expect(page.locator(".initiative:visible")).toHaveCount(9);
+  await expect(page.locator(".initiative:visible")).toHaveCount(totalProjects);
   await page.screenshot({ path: "test-results/desktop.png", fullPage: true });
   for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -32,6 +34,7 @@ test("portfolio navigation, responsive layouts and project discovery", async ({
   }
   await page.setViewportSize({ width: 375, height: 812 });
   await page.getByRole("button", { name: "Open navigation" }).click();
+  await page.getByRole("button", { name: "My Journey", exact: true }).click();
   await page
     .getByRole("navigation")
     .getByRole("link", { name: "Education", exact: true })

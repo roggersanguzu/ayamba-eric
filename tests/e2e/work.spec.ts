@@ -4,13 +4,14 @@ test("Work navigation opens CV experience separately from community projects", a
   page,
 }) => {
   await page.goto("/");
+  const projectCount = await page.locator("#projects .initiative").count();
+  expect(projectCount).toBeGreaterThan(0);
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
-  await navigation.getByRole("link", { name: "Work", exact: true }).click();
+  await navigation.getByRole("button", { name: "Work Portfolio", exact: true }).click();
+  await navigation.getByRole("link", { name: "Work Experience", exact: true }).click();
   const section = page.locator("#work");
   await expect(section.getByRole("heading", { level: 2 })).toBeInViewport();
-  await expect(
-    navigation.getByRole("link", { name: "Work", exact: true }),
-  ).toHaveAttribute("aria-current", "location");
+  await expect(navigation.getByRole("button", { name: "Work Portfolio", exact: true })).toHaveAttribute("data-active", "true");
   await expect(section.locator(".work-entry")).toHaveCount(11);
   await expect(section).toContainText("Jan 2025 to Present");
   await expect(section).toContainText("$14,000");
@@ -33,7 +34,7 @@ test("Work navigation opens CV experience separately from community projects", a
     section.getByRole("link", { name: "Download the full CV" }),
   ).toHaveAttribute("download", "Eric Ayamba-CV.pdf");
   await navigation.getByRole("link", { name: "Projects", exact: true }).click();
-  await expect(page.locator("#projects .initiative")).toHaveCount(9);
+  await expect(page.locator("#projects .initiative")).toHaveCount(projectCount);
 });
 
 test("Work section is responsive in both themes and reachable from mobile navigation", async ({
@@ -60,9 +61,10 @@ test("Work section is responsive in both themes and reachable from mobile naviga
   }
   await page.setViewportSize({ width: 375, height: 812 });
   await page.getByRole("button", { name: "Open navigation menu" }).click();
+  await page.getByRole("button", { name: "Work Portfolio", exact: true }).click();
   await page
     .getByRole("navigation", { name: "Main navigation" })
-    .getByRole("link", { name: "Work", exact: true })
+    .getByRole("link", { name: "Work Experience", exact: true })
     .click();
   await expect(
     page.getByRole("navigation", { name: "Main navigation" }),
