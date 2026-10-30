@@ -1,5 +1,4 @@
 import EditorialPhoto from "./editorial-photo";
-import Image from "next/image";
 import {
   workExperience,
   leadershipExperience,
@@ -46,7 +45,7 @@ export default function WorkContent() {
             Building schools. Supporting scholars. Strengthening organisations.
             Each role is part of the same commitment to meaningful change.
           </p>
-          <EditorialPhoto src="/images/journey/conference-portrait.webp" alt="Eric with a fellow participant wearing conference lanyards" caption="Experience shaped by human connections." />
+          <EditorialPhoto context="work" />
           <div className="work-counts">
             <span>
               <b>{workExperience.length.toString().padStart(2, "0")}</b>Work
@@ -89,7 +88,7 @@ export default function WorkContent() {
         <div>
           <span className="overline">THE KNOWLEDGE BEHIND THE WORK</span>
           <h3>Skills with a purpose.</h3>
-          <EditorialPhoto src="/images/journey/event-portrait.webp" alt="Eric visiting an exhibition in a red jacket" caption="Learning, analysis and ideas put into practice." className="skills-photo" />
+          <EditorialPhoto context="skills" className="skills-photo" />
         </div>
         <ul>
           {professionalSkills.map((skill) => (
@@ -100,10 +99,10 @@ export default function WorkContent() {
       <div className="work-highlights">
         {professionalHighlights.map((group) => (
           <article id={({ "Professional certifications": "certifications", "Awards & recognition": "awards", "Conferences & gatherings": "conferences" } as Record<string, string>)[group.title]} key={group.title}>
-            {group.title === "Professional certifications" && <EditorialPhoto src="/images/journey/scholar-recognition.webp" alt="Eric receiving an award at a USIU-Africa scholars event" caption="A commitment to learning and professional growth." />}
-            {group.title === "Languages" && <EditorialPhoto src="/images/journey/community-gathering.webp" alt="Eric with fellow participants in a garden courtyard" caption="Connecting with people across communities and cultures." />}
-            {group.title === "Awards & recognition" && <div className="recognition-photo"><Image src="/images/journey/award-presentation.webp" alt="Eric receiving an award at a USIU-Africa event" width={1000} height={667} sizes="(max-width: 760px) 90vw, 30vw" /></div>}
-            {group.title === "Conferences & gatherings" && <EditorialPhoto src="/images/journey/conference-conversation.webp" alt="Eric alongside a fellow conference participant" caption="Meeting minds. Sharing perspectives." />}
+            {group.title === "Professional certifications" && <EditorialPhoto context="certifications" />}
+            {group.title === "Languages" && <EditorialPhoto context="languages" />}
+            {group.title === "Awards & recognition" && <EditorialPhoto context="awards" />}
+            {group.title === "Conferences & gatherings" && <EditorialPhoto context="conferences" />}
             <h3>{group.title}</h3>
             <ul>
               {group.items.map((item) => (

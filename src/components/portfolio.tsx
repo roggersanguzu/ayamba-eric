@@ -6,6 +6,7 @@ import ContactForm from "./contact-form";
 import ProjectControls from "./project-controls";
 import ScrollReveals from "./scroll-reveals";
 import JourneyGallery from "./journey-gallery";
+import PhotoCarousel from "./photo-carousel";
 import EditorialPhoto from "./editorial-photo";
 import { projectImagery } from "@/lib/project-imagery";
 import HeroIntroduction from "./hero-introduction";
@@ -28,7 +29,7 @@ export default function Portfolio({
   const projects = [...data.projects].sort(
     (a, b) => Number(b.featured) - Number(a.featured),
   );
-  const usedProjectPhotos = new Set<string>();
+  const usedProjectPhotos = new Set<string>([data.profileImage || "/images/eric-profile.webp"]);
   const socials = [
     ["LinkedIn", data.linkedin],
     ["Instagram", data.instagram],
@@ -89,7 +90,7 @@ export default function Portfolio({
                 }))}
             />
           </div>
-          <figure className="hero-portrait portrait-orbit">
+          <figure className="hero-portrait portrait-orbit" data-photo-context="hero">
             <div className="portrait-halo" aria-hidden="true" />
             <div className="portrait-disc">
               <Image
@@ -202,7 +203,7 @@ export default function Portfolio({
                 data-search={`${project.title} ${project.summary} ${project.description}`.toLowerCase()}
               >
                 <div className="initiative-photo">
-                  {photo ? <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 760px) 90vw, 50vw" /> : <div className="initiative-artwork" role="img" aria-label={`${project.category}: ${project.title}`}><span>{project.category}</span><b>{project.title}</b></div>}
+                  {photo ? <PhotoCarousel photos={photo.photos} label={project.title} context={photo.context} /> : <div className="initiative-artwork" role="img" aria-label={`${project.category}: ${project.title}`}><span>{project.category}</span><b>{project.title}</b></div>}
                   {photo?.contextual && <span className="context-photo-label">From Eric’s personal photo collection</span>}
                 </div>
                 <div className="initiative-content">
@@ -291,7 +292,7 @@ export default function Portfolio({
                     </a>
                   ))}
                 </div>
-                <EditorialPhoto src="/images/journey/conference-conversation.webp" alt="Eric with a fellow participant at an event" caption="The next chapter starts with a conversation." className="contact-photo" />
+                <EditorialPhoto context="contact" className="contact-photo" />
                 {(data.kenyaPhone || data.ugandaPhone) && (
                   <a href={`tel:${data.kenyaPhone || data.ugandaPhone}`}>
                     {data.kenyaPhone || data.ugandaPhone}

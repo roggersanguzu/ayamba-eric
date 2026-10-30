@@ -1143,3 +1143,38 @@ html[data-access-motion="true"] :is(.editorial-photo img, .journal-photo img) { 
 
 /* Keep Eric's face visible when portrait photographs sit in landscape frames. */
 .initiative-photo img, .work-intro .editorial-photo img, .contact-photo img { object-position: center top; }
+
+/* Each image is owned by one context; full frames preserve faces and group photos. */
+.nav-monogram { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; background: var(--soft); color: var(--brand); font-size: 9px; font-weight: 800; flex-shrink: 0; }
+.photo-carousel { margin: 0; min-width: 0; width: 100%; }
+.photo-carousel-frame { position: relative; display: block; width: 100%; aspect-ratio: 4/3; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--soft); padding: 0; cursor: zoom-in; touch-action: pan-y; }
+.photo-carousel .photo-carousel-frame img { object-fit: contain; object-position: center; animation: photo-arrive .28s ease-out both; }
+.photo-carousel .photo-carousel-frame:hover img { transform: none; }
+.photo-enlarge, .photo-slide-count { position: absolute; bottom: 12px; display: flex; align-items: center; justify-content: center; border: 1px solid #ffffff35; background: #142b38dc; color: #fff; backdrop-filter: blur(8px); }
+.photo-enlarge { right: 12px; width: 34px; height: 34px; border-radius: 50%; }
+.photo-slide-count { left: 12px; border-radius: 25px; padding: 6px 11px; font-size: 10px; letter-spacing: .08em; }
+.photo-carousel-caption { margin: 11px 0 0; font-size: 11px; line-height: 1.7; color: var(--muted); }
+.photo-carousel-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
+.photo-carousel-controls > button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--ink); cursor: pointer; transition: border-color .2s, background .2s; }
+.photo-carousel-controls > button:hover { border-color: var(--brand); background: var(--soft); }
+.photo-carousel-dots { display: flex; align-items: center; gap: 2px; }
+.photo-carousel-dots button { display: grid; place-items: center; min-width: 32px; min-height: 40px; padding: 0; border: 0; background: none; cursor: pointer; }
+.photo-carousel-dots span { display: block; width: 6px; height: 6px; border-radius: 10px; background: var(--muted); opacity: .45; transition: width .2s, opacity .2s; }
+.photo-carousel-dots button[aria-current] span { width: 22px; background: var(--brand); opacity: 1; }
+.editorial-photo.photo-carousel { margin: 26px 0; }
+.work-highlights .editorial-photo.photo-carousel { margin: 0 0 22px; }
+.work-intro .editorial-photo.photo-carousel { margin: 24px 0 0; }
+.initiative.has-photo .initiative-photo { aspect-ratio: auto; height: auto; border-radius: 0; overflow: visible; }
+.initiative .photo-carousel-caption { font-size: 10px; margin: 10px 8px; }
+.initiative .context-photo-label { position: static; display: block; background: none; color: var(--muted); padding: 0 8px 8px; margin-top: 6px; font-size: 9px; }
+.journal-photo { aspect-ratio: 4/3; background: var(--soft); border: 1px solid var(--line); }
+.journal-photo img, .journey-photo-image img { object-fit: contain; object-position: center; }
+.journal-grid > a:hover .journal-photo img, .journey-photo:hover img { transform: none; }
+.journey-photo-image { background: var(--soft); border: 1px solid var(--line); }
+body:has(.photo-dialog[open]) { overflow: hidden; }
+@keyframes photo-arrive { from { opacity: .45; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .photo-carousel .photo-carousel-frame img { animation: none; } .photo-carousel-dots span { transition: none; } }
+html[data-access-motion="true"] .photo-carousel .photo-carousel-frame img { animation: none; }
+html[data-access-motion="true"] .photo-carousel-dots span { transition: none; }
+
+.photo-carousel .photo-viewer-image img { object-fit: contain; object-position: center; transform: none; }

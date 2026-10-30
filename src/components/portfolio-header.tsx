@@ -1,7 +1,6 @@
 ﻿"use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import ThemeToggle from "./theme-toggle";
 import InclusivityControls from "./inclusivity-controls";
 import SocialsDropdown from "./socials-dropdown";
@@ -60,7 +59,7 @@ export default function PortfolioHeader({ socials }: { socials: Socials }) {
           href="/#home"
           aria-label="Eric Ayamba home"
         >
-          <Image src="/images/eric-head.webp" alt="" width={30} height={30} />
+          <span className="nav-monogram" aria-hidden="true">EA</span>
           <span className="nav-name">
             eric ayamba<span>.</span>
           </span>
