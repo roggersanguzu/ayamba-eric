@@ -17,9 +17,11 @@ test("project allocation avoids shared category photos and duplicate uploads", (
   const second = projectImagery({ ...projects[1], image: duplicate }, assigned);
   expect(first?.src).toBe(duplicate);
   expect(second?.src).not.toBe(duplicate);
+  const stock = projectImagery({ ...projects[0], image: "/images/context/books.webp" });
+  expect(stock?.src).not.toContain("/context/");
 });
 
-test("public page uses each photograph once and loads every card image", async ({ page }) => {
+test("public photos feature Eric and project cards use distinct personal photos", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
@@ -29,7 +31,13 @@ test("public page uses each photograph once and loads every card image", async (
     return url.searchParams.get("url") || url.pathname;
   }));
   expect(sources.length).toBeGreaterThan(20);
-  expect(new Set(sources).size, "Every photo placement must have its own source").toBe(sources.length);
+  for (const source of sources) {
+    expect(source, "Only Eric's own photographs should appear on the public page").toMatch(/^\/images\/(journey\/[^/]+\.webp|jasper-school\.webp|eric-profile\.webp)$/);
+  }
+  const projectSources = await page.locator(".initiative-photo img").evaluateAll(elements => elements.map(element => new URL((element as HTMLImageElement).src, location.href).searchParams.get("url")));
+  expect(new Set(projectSources).size).toBe(projectSources.length);
+  const educationSource = await page.locator("#education img").getAttribute("src");
+  expect(educationSource).toContain("eric-exhibition");
   for (const image of await images.all()) {
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);

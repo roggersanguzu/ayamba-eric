@@ -1140,3 +1140,6 @@ html[data-access-motion="true"] :is(.editorial-photo img, .journal-photo img) { 
 .initiative.has-photo .initiative-photo { height: auto; min-height: 0; aspect-ratio: 16/10; }
 .initiative.has-photo h3 { font-size: clamp(25px, 2.3vw, 32px); }
 @media (max-width: 760px) { .project-grid { grid-template-columns: 1fr; } }
+
+/* Keep Eric's face visible when portrait photographs sit in landscape frames. */
+.initiative-photo img, .work-intro .editorial-photo img, .contact-photo img { object-position: center top; }

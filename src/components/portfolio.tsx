@@ -203,7 +203,7 @@ export default function Portfolio({
               >
                 <div className="initiative-photo">
                   {photo ? <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 760px) 90vw, 50vw" /> : <div className="initiative-artwork" role="img" aria-label={`${project.category}: ${project.title}`}><span>{project.category}</span><b>{project.title}</b></div>}
-                  {photo?.contextual && <span className="context-photo-label">Illustrative photograph</span>}
+                  {photo?.contextual && <span className="context-photo-label">From Eric’s personal photo collection</span>}
                 </div>
                 <div className="initiative-content">
                   <div className="initiative-meta">
