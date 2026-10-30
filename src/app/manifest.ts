@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "People. Purpose. Possibility. Education and community initiatives by Eric Ayamba.",
     start_url: "/",
     display: "standalone",
-    background_color: "#faf9f6",
-    theme_color: "#172440",
+    background_color: "#252e40",
+    theme_color: "#252e40",
     icons: [
       { src: "/icon.png", sizes: "512x512", type: "image/png", purpose: "any" },
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },

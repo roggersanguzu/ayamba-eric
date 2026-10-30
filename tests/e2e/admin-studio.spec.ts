@@ -26,6 +26,7 @@ test("studio navigation, both themes and mobile layouts remain usable", async ({
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.getByRole("button", { name: "Switch to light theme" }).click();
   await page.screenshot({
     path: "test-results/studio-overview-light.png",
     fullPage: true,

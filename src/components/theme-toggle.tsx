@@ -10,10 +10,10 @@ function subscribe(callback: () => void) {
   };
 }
 function snapshot() {
-  return document.documentElement.dataset.theme || "light";
+  return document.documentElement.dataset.theme || "dark";
 }
 export default function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribe, snapshot, () => "light");
+  const theme = useSyncExternalStore(subscribe, snapshot, () => "dark");
   function toggle() {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;

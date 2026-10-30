@@ -71,7 +71,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#fcfaf6",
+  themeColor: "#252e40",
 };
 export default function RootLayout({
   children,
@@ -79,14 +79,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="light"
+      data-theme="dark"
       className={manrope.variable}
       suppressHydrationWarning
     >
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{const t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";const a=JSON.parse(localStorage.getItem("portfolio-accessibility")||"{}");for(const k of ["large","motion","contrast","links"])document.documentElement.setAttribute("data-access-"+k,String(a[k]===true))}catch{}`,
+            __html: `try{const t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark";const a=JSON.parse(localStorage.getItem("portfolio-accessibility")||"{}");for(const k of ["large","motion","contrast","links"])document.documentElement.setAttribute("data-access-"+k,String(a[k]===true))}catch{}`,
           }}
         />
       </head>
