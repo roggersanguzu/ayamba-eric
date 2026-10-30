@@ -1,0 +1,121 @@
+{
+  "source": "Unsplash",
+  "license": "https://unsplash.com/license",
+  "usage": "Contextual illustrations; not documentary photographs of Eric or his initiatives.",
+  "photos": [
+    {
+      "file": "analysis.webp",
+      "url": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 934
+    },
+    {
+      "file": "study.webp",
+      "url": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "file": "classroom.webp",
+      "url": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 988
+    },
+    {
+      "file": "digital-learning.webp",
+      "url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "file": "teaching.webp",
+      "url": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 871
+    },
+    {
+      "file": "lecture.webp",
+      "url": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "file": "library.webp",
+      "url": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 1294
+    },
+    {
+      "file": "collaboration.webp",
+      "url": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "file": "meeting.webp",
+      "url": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "file": "writing.webp",
+      "url": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 1051
+    },
+    {
+      "file": "languages.webp",
+      "url": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 1106
+    },
+    {
+      "file": "books.webp",
+      "url": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 821
+    },
+    {
+      "file": "building.webp",
+      "url": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 935
+    },
+    {
+      "file": "community.webp",
+      "url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "file": "planning.webp",
+      "url": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "file": "project-design.webp",
+      "url": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 788
+    },
+    {
+      "file": "reading.webp",
+      "url": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 1050
+    },
+    {
+      "file": "schoolbooks.webp",
+      "url": "https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 1050
+    },
+    {
+      "file": "equity-discussion.webp",
+      "url": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=85",
+      "width": 1400,
+      "height": 934
+    }
+  ]
+}

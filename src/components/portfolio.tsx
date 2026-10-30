@@ -28,6 +28,7 @@ export default function Portfolio({
   const projects = [...data.projects].sort(
     (a, b) => Number(b.featured) - Number(a.featured),
   );
+  const usedProjectPhotos = new Set<string>();
   const socials = [
     ["LinkedIn", data.linkedin],
     ["Instagram", data.instagram],
@@ -192,7 +193,7 @@ export default function Portfolio({
           />
           <div className="project-grid">
             {projects.map((project) => {
-              const photo = projectImagery(project);
+              const photo = projectImagery(project, usedProjectPhotos);
               return (
               <article
                 className="initiative has-photo"
@@ -201,8 +202,8 @@ export default function Portfolio({
                 data-search={`${project.title} ${project.summary} ${project.description}`.toLowerCase()}
               >
                 <div className="initiative-photo">
-                  <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 760px) 90vw, 50vw" />
-                  {photo.contextual && <span className="context-photo-label">From Eric's wider journey</span>}
+                  {photo ? <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 760px) 90vw, 50vw" /> : <div className="initiative-artwork" role="img" aria-label={`${project.category}: ${project.title}`}><span>{project.category}</span><b>{project.title}</b></div>}
+                  {photo?.contextual && <span className="context-photo-label">Illustrative photograph</span>}
                 </div>
                 <div className="initiative-content">
                   <div className="initiative-meta">

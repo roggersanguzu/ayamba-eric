@@ -9,8 +9,6 @@ const photos = [
   { file: "baobab-community", category: "Community", title: "The people along the way", alt: "Eric and fellow Baobab community members wearing green Baobab shirts outdoors" },
   { file: "event-portrait", category: "Gatherings", title: "Always curious. Always learning.", alt: "Eric in a red jacket beside a colourful exhibition wall" },
   { file: "community-gathering", category: "Community", title: "Connections that carry us forward", alt: "A group of participants gathered for a photograph in a leafy courtyard" },
-  { file: "conference-conversation", category: "Gatherings", title: "Ideas begin with a conversation", alt: "Eric and another event participant posing together with conference lanyards" },
-  { file: "conference-portrait", category: "Gatherings", title: "Across communities and borders", alt: "A second portrait of Eric with a fellow participant at an event" },
 ];
 
 export default function JourneyGallery() {

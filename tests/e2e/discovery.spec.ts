@@ -42,7 +42,7 @@ test("portfolio directory supports keyboard, outside dismissal and every specifi
 test("photo journal filters, loads local photos and restores focus after keyboard dismissal", async ({ page }) => {
   await page.goto("/#gallery");
   const gallery = page.locator("#gallery");
-  await expect(gallery.locator(".journey-photo")).toHaveCount(6);
+  await expect(gallery.locator(".journey-photo")).toHaveCount(4);
   await gallery.getByRole("button", { name: "Community", exact: true }).click();
   await expect(gallery.locator(".journey-photo")).toHaveCount(2);
   const photo = gallery.locator(".journey-photo").first();
