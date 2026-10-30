@@ -1,4 +1,5 @@
-﻿import type { SiteData } from "./types";
+import { heroBiography } from "./hero-biography";
+import type { SiteData } from "./types";
 export const sources = {
   launch:
     "https://www.usiu.ac.ke/mastercard-foundation-scholars-launch-jasper-primary-school-to-transform-rural-education-in-uganda/",
@@ -15,6 +16,7 @@ export const defaultSiteData: SiteData = {
   eyebrow: "Rooted in community. Driven by possibility.",
   heroTitle: "Opportunity begins",
   heroAccent: "with all of us.",
+  heroSections: heroBiography,
   heroDescription:
     "I’m Eric Ayamba. I bring people, education and ideas together to help rural communities build a more inclusive future.",
   about:

@@ -46,10 +46,16 @@ export function validProfile(value: unknown): string | null {
   if (p.profileImage !== undefined && !safeImage(p.profileImage))
     return "Upload a portrait or use its Cloudinary image URL.";
   for (const [key, v] of Object.entries(p)) {
-    if (["projects", "services", "education", "skills"].includes(key)) continue;
+    if (["projects", "services", "education", "skills", "heroSections"].includes(key)) continue;
     if (typeof v !== "string" || v.length > 15000)
       return "Profile fields must be text.";
   }
+  if (p.heroSections !== undefined && (
+    !Array.isArray(p.heroSections) || p.heroSections.length < 1 || p.heroSections.length > 8 ||
+    p.heroSections.some(section => !section || typeof section !== "object" ||
+      typeof section.title !== "string" || !section.title.trim() || section.title.length > 120 ||
+      typeof section.body !== "string" || !section.body.trim() || section.body.length > 10000)
+  )) return "Add 1–8 hero accordion sections with a title and biography text.";
   for (const key of [
     "linkedin",
     "x",

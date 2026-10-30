@@ -1088,3 +1088,44 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
 @media (max-width: 600px) { .journey-photo-grid { grid-template-columns: 1fr; gap: 22px; } .journey-photo:nth-child(n) .journey-photo-image { aspect-ratio: 4/3; } .journey-gallery { padding-block: 50px; } }
 @media (prefers-reduced-motion: reduce) { .journey-photo-image img { transition: none; } }
 html[data-access-motion="true"] .journey-photo-image img { transition: none; }
+
+/* Photographic storytelling, with space for the words to breathe. */
+.editorial-photo { margin: 28px 0; min-width: 0; }
+.editorial-photo-frame { position: relative; aspect-ratio: 3/2; overflow: hidden; border-radius: 16px; background: var(--soft); }
+.editorial-photo img { object-fit: cover; transition: transform .6s ease; }
+.editorial-photo:hover img { transform: scale(1.025); }
+.editorial-photo figcaption { margin-top: 10px; color: var(--muted); font-size: 10px; line-height: 1.6; letter-spacing: .02em; }
+.about-layout .editorial-photo-frame { aspect-ratio: 3/2; }
+.education-photo .editorial-photo-frame { aspect-ratio: 4/3; }
+.education-photo img, .skills-photo img { object-position: center 35%; }
+.education-seal { margin-top: 22px; }
+.work-intro .editorial-photo { margin: 24px 0 0; }
+.work-toolkit { align-items: center; }
+.skills-photo { margin-bottom: 0; }
+.work-highlights .editorial-photo { margin: 0 0 20px; }
+.journal-photo { position: relative; aspect-ratio: 16/9; margin-bottom: 24px; overflow: hidden; border-radius: 12px; }
+.journal-photo img { object-fit: cover; transition: transform .5s ease; }
+.journal-grid > a:hover .journal-photo img { transform: scale(1.03); }
+.contact-photo { max-width: 380px; margin-block: 25px; }
+.contact-photo .editorial-photo-frame { aspect-ratio: 16/9; }
+.contact-photo img { object-position: center 30%; }
+.context-photo-label { position: absolute; bottom: 12px; left: 12px; right: 12px; width: fit-content; padding: 6px 10px; border-radius: 20px; background: #102d2bee; color: #fff; font-size: 9px; letter-spacing: .02em; }
+.hero-writing .hero-title-line, .hero-writing .hero-accent-line { display: inline-block; max-width: 100%; }
+.hero-writing .hero-title-line { animation: hero-words-arrive .85s cubic-bezier(.2,.7,.2,1) both; }
+.hero-writing .hero-accent-line { animation: hero-writing-reveal 1.1s steps(26,end) .25s both; }
+.hero-introduction .hero-intro { animation: hero-words-arrive .7s ease .45s both; }
+.hero-accordion-item { animation: hero-words-arrive .6s ease both; }
+.hero-accordion-item:nth-child(1) { animation-delay: .55s; }
+.hero-accordion-item:nth-child(2) { animation-delay: .63s; }
+.hero-accordion-item:nth-child(3) { animation-delay: .71s; }
+.hero-accordion-item:nth-child(4) { animation-delay: .79s; }
+.hero-accordion-item:nth-child(5) { animation-delay: .87s; }
+@keyframes hero-words-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-writing-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (max-width: 980px) { .main-nav { max-height: calc(100dvh - 90px); overflow-y: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-writing .hero-title-line, .hero-writing .hero-accent-line, .hero-introduction .hero-intro, .hero-accordion-item { animation: none; }
+  .editorial-photo img, .journal-photo img { transition: none; }
+}
+html[data-access-motion="true"] :is(.hero-title-line, .hero-accent-line, .hero-intro, .hero-accordion-item) { animation: none; }
+html[data-access-motion="true"] :is(.editorial-photo img, .journal-photo img) { transition: none; }

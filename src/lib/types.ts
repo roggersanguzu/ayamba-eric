@@ -20,6 +20,8 @@ export type Service = {
   capabilities: string[];
 };
 
+export type HeroSection = { title: string; body: string };
+
 export type SiteData = {
   profileImage?: string;
   instagram?: string;
@@ -31,6 +33,7 @@ export type SiteData = {
   heroTitle: string;
   heroAccent: string;
   heroDescription: string;
+  heroSections: HeroSection[];
   about: string;
   location: string;
   availability: string;

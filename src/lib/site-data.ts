@@ -21,7 +21,7 @@ async function read(): Promise<SiteData> {
     return defaultSiteData;
   }
 }
-export const getSiteData = unstable_cache(read, ["eric-ayamba-site-v1"], {
+export const getSiteData = unstable_cache(read, ["eric-ayamba-site-v2"], {
   revalidate: 60,
   tags: ["portfolio"],
 });

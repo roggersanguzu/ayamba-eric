@@ -6,6 +6,8 @@ import ContactForm from "./contact-form";
 import ProjectControls from "./project-controls";
 import ScrollReveals from "./scroll-reveals";
 import JourneyGallery from "./journey-gallery";
+import EditorialPhoto from "./editorial-photo";
+import { projectImagery } from "@/lib/project-imagery";
 import HeroIntroduction from "./hero-introduction";
 import HeroStories from "./hero-stories";
 import WorkContent from "./work-content";
@@ -23,7 +25,7 @@ export default function Portfolio({
   educationContent: React.ReactNode;
   journalContent: React.ReactNode;
 }) {
-  const projects = data.projects.map(project => ({ ...project, image: project.image || (project.id === "baobab-ambassador" ? "/images/journey/baobab-team.webp" : undefined) })).sort(
+  const projects = [...data.projects].sort(
     (a, b) => Number(b.featured) - Number(a.featured),
   );
   const socials = [
@@ -60,12 +62,12 @@ export default function Portfolio({
             <p className="overline">
               <span className="live-dot" /> EDUCATION · LEADERSHIP · COMMUNITY
             </p>
-            <h1>
-              {data.heroTitle}
+            <h1 className="hero-writing">
+              <span className="hero-title-line">{data.heroTitle}</span>
               <br />
-              <em>{data.heroAccent}</em>
+              <em className="hero-accent-line">{data.heroAccent}</em>
             </h1>
-            <HeroIntroduction description={data.heroDescription} about={data.about} skills={data.skills} />
+            <HeroIntroduction description={data.heroDescription} sections={data.heroSections} />
             <div className="hero-actions">
               <a className="button" href="#work">
                 Explore my work <Arrow />
@@ -189,37 +191,19 @@ export default function Portfolio({
             total={projects.length}
           />
           <div className="project-grid">
-            {projects.map((project, index) => (
+            {projects.map((project) => {
+              const photo = projectImagery(project);
+              return (
               <article
-                className={`initiative ${project.image ? "has-photo" : ""}`}
+                className="initiative has-photo"
                 key={project.id}
                 data-category={project.category}
                 data-search={`${project.title} ${project.summary} ${project.description}`.toLowerCase()}
               >
-                {project.image ? (
-                  <div className="initiative-photo">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      sizes="(max-width: 760px) 100vw, 55vw"
-                    />
-                  </div>
-                ) : (
-                  <div className="initiative-card-header">
-                    <span
-                      className={
-                        "category-badge category-" +
-                        project.category.toLowerCase()
-                      }
-                    >
-                      {project.category}
-                    </span>
-                    <span className="initiative-number">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                )}
+                <div className="initiative-photo">
+                  <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 760px) 90vw, 50vw" />
+                  {photo.contextual && <span className="context-photo-label">From Eric's wider journey</span>}
+                </div>
                 <div className="initiative-content">
                   <div className="initiative-meta">
                     <span>
@@ -258,7 +242,7 @@ export default function Portfolio({
                   </details>
                 </div>
               </article>
-            ))}
+            ); })}
           </div>
           <div className="empty-results" id="project-empty" hidden>
             <h3>No matching initiatives</h3>
@@ -306,6 +290,7 @@ export default function Portfolio({
                     </a>
                   ))}
                 </div>
+                <EditorialPhoto src="/images/journey/conference-conversation.webp" alt="Eric with a fellow participant at an event" caption="The next chapter starts with a conversation." className="contact-photo" />
                 {(data.kenyaPhone || data.ugandaPhone) && (
                   <a href={`tel:${data.kenyaPhone || data.ugandaPhone}`}>
                     {data.kenyaPhone || data.ugandaPhone}

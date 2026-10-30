@@ -1,3 +1,5 @@
+import Image from "next/image";
+import EditorialPhoto from "./editorial-photo";
 import type { SiteData } from "@/lib/types";
 import { sources } from "@/lib/defaults";
 const Arrow = () => <span aria-hidden="true">↗</span>;
@@ -15,6 +17,7 @@ export function AboutContent({ data }: { data: SiteData }) {
             <br />
             <em>Human beginnings.</em>
           </h2>
+          <EditorialPhoto src="/images/journey/baobab-community.webp" alt="Eric with members of the Baobab community outdoors" caption="People at the heart of the journey." />
           <p className="large-copy">
             The most meaningful work begins with listening to a community and
             believing in what it can become.
@@ -74,6 +77,7 @@ export function EducationContent({ data }: { data: SiteData }) {
               Financial knowledge, economic curiosity and a commitment to
               bringing learning back to the community.
             </p>
+            <EditorialPhoto src="/images/journey/event-portrait.webp" alt="Eric visiting an exhibition in a red jacket" caption="A curious mind. A lifelong learner." className="education-photo" />
             <div className="education-seal">
               <span>KEEP</span>
               <b>growing.</b>
@@ -123,6 +127,7 @@ export function JournalContent({ data }: { data: SiteData }) {
       </div>
       <div className="journal-grid">
         <a href={sources.impact} target="_blank" rel="noreferrer">
+          <div className="journal-photo"><Image src="/images/jasper-school.webp" alt="Jasper Primary School in Uganda" fill sizes="(max-width: 760px) 90vw, 45vw" /></div>
           <span className="overline">USIU-AFRICA · 29 JANUARY 2026</span>
           <h3>How Eric Ayamba is transforming education in rural Uganda</h3>
           <span className="text-link">
@@ -130,6 +135,7 @@ export function JournalContent({ data }: { data: SiteData }) {
           </span>
         </a>
         <a href={sources.launch} target="_blank" rel="noreferrer">
+          <div className="journal-photo"><Image src="/images/jasper-school.webp" alt="Jasper Primary School in Uganda" fill sizes="(max-width: 760px) 90vw, 45vw" /></div>
           <span className="overline">USIU-AFRICA · 16 APRIL 2025</span>
           <h3>A school, a community, and the beginning of something bigger</h3>
           <span className="text-link">

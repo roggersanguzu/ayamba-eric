@@ -2,8 +2,8 @@ import { test, expect } from "@playwright/test";
 
 test("hero offers animated progressive reading with one panel open at a time", async ({ page }) => {
   await page.goto("/");
-  const story = page.getByRole("button", { name: "The story behind my work" });
-  const skills = page.getByRole("button", { name: "What I bring to the table" });
+  const story = page.getByRole("button", { name: "Development, policy & purpose" });
+  const skills = page.getByRole("button", { name: "Education & scholarship" });
   await expect(story).toHaveAttribute("aria-expanded", "false");
   await story.focus();
   await page.keyboard.press("Enter");

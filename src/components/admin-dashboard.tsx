@@ -604,6 +604,18 @@ export default function AdminDashboard({
                     </Field>
                   </Fragment>
                 ))}
+                <h3 className="studio-form-section">Hero accordion biography</h3>
+                <p className="admin-notice studio-form-section">Each section appears in the hero accordion. Edit the headings and text below; separate paragraphs with a blank line.</p>
+                {data.heroSections.map((section, index) => (
+                  <Fragment key={index}>
+                    <Field label={`Accordion ${index + 1} heading`} wide>
+                      <input required maxLength={120} value={section.title} onChange={(event) => setData(current => ({ ...current, heroSections: current.heroSections.map((item, itemIndex) => itemIndex === index ? { ...item, title: event.target.value } : item) }))} />
+                    </Field>
+                    <Field label={`Accordion ${index + 1} text`} wide>
+                      <textarea required maxLength={10000} rows={7} value={section.body} onChange={(event) => setData(current => ({ ...current, heroSections: current.heroSections.map((item, itemIndex) => itemIndex === index ? { ...item, body: event.target.value } : item) }))} />
+                    </Field>
+                  </Fragment>
+                ))}
                 <h3 className="studio-form-section">Portrait & documents</h3>
                 <Field label="Profile portrait" wide>
                   <input

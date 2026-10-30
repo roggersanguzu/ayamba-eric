@@ -15,6 +15,7 @@ const editableFields: (keyof SiteData)[] = [
   "heroTitle",
   "heroAccent",
   "heroDescription",
+  "heroSections",
   "about",
   "location",
   "availability",

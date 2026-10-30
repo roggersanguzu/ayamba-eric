@@ -1,20 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import type { HeroSection } from "@/lib/types";
 
-export default function HeroIntroduction({ description, about, skills }: {
-  description: string; about: string; skills: string[];
+export default function HeroIntroduction({ description, sections }: {
+  description: string; sections: HeroSection[];
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const isLong = description.length > 180;
   const first = isLong
     ? "I’m Eric Ayamba. My work brings education, ideas and people together to create opportunities for communities."
     : description;
-  const remainder = isLong ? description : "";
-  const sections = [
-    { title: "The story behind my work", content: <>{remainder && <p>{remainder}</p>}<p>{about}</p></> },
-    { title: "What I bring to the table", content: <><p>A few ways I contribute to the people and communities I work with.</p><div className="skills-list">{skills.map(skill => <span key={skill}>{skill}</span>)}</div></> },
-  ];
   return <div className="hero-introduction">
     <p className="hero-intro">{first}</p>
     <div className="hero-accordion" aria-label="Get to know Eric">
@@ -25,7 +21,7 @@ export default function HeroIntroduction({ description, about, skills }: {
         </button></h2>
         <div className="hero-accordion-panel" id={`hero-panel-${index}`} role="region"
           aria-labelledby={`hero-trigger-${index}`} inert={open !== index} aria-hidden={open !== index} data-open={open === index}>
-          <div><div className="hero-accordion-copy">{section.content}</div></div>
+          <div><div className="hero-accordion-copy">{section.body.split(/\n\s*\n/).map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}</div></div>
         </div>
       </div>)}
     </div>
