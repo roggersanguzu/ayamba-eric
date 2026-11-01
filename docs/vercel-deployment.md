@@ -26,6 +26,6 @@ After changing environment values, redeploy. Atlas network access must permit th
 Verify the actual assigned deployment domain, HTTP 200 for `/`, the sitemap and social metadata, plus admin sign-in and a test save. A successful GitHub deployment status alone does not verify runtime behavior.
 
 
-Git deployment ownership must match the Vercel account that owns the project. Repository-local Git author settings should use the owner's verified identity. A successful push alone does not prove Vercel accepted the author or deployed the commit.
+Git commits must use an email associated with the GitHub account `roggersanguzu`. This repository uses `anguzuroggers111@gmail.com`, which GitHub resolves to that account. Do not substitute the Vercel login email unless it is also verified on the same GitHub account. The GitHub account must also have deployment access through the Vercel owner's Login Connections. A successful push alone does not prove Vercel accepted the author or deployed the commit.
 
 For release verification, compare `git rev-parse HEAD` with the `revision` returned by `https://www.ericayamba.com/api/release`. Native Vercel Git deployments expose the exact commit SHA through this endpoint. The endpoint is uncached and contains no credentials. Check the GitHub Vercel status, the Vercel production target, and the custom domain together before reporting success.
