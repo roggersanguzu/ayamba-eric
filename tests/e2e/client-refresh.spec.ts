@@ -10,7 +10,7 @@ test("mobile menu is compact, single-column and animates in both directions", as
   await expect(nav).toBeVisible();
   await expect(nav).toHaveCSS("flex-direction", "column");
   await expect(nav).not.toHaveAttribute("inert", "");
-  const links = nav.locator(":scope > a");
+  const links = nav.locator(".nav-primary-link");
   await expect(links).toHaveCount(6);
   const boxes = await links.evaluateAll((nodes) =>
     nodes.map((node) => {
@@ -170,9 +170,7 @@ test("new hero, glass cards and navigation fit mobile and desktop in both themes
         ),
         `${theme} at ${width}`,
       ).toBeTruthy();
-      await expect(
-        page.locator("header").getByRole("link", { name: "Download CV" }),
-      ).toBeVisible();
+      await expect(page.locator("header .header-cv")).toBeVisible();
     }
     await page.locator("#home").scrollIntoViewIfNeeded();
     await page.screenshot({ path: `test-results/client-hero-${theme}.png` });

@@ -101,7 +101,7 @@ export default function WorkContent() {
           ))}
         </div>
       </div>
-      <div className="work-toolkit">
+      <div className="work-toolkit" id="skills">
         <div>
           <span className="overline">THE KNOWLEDGE BEHIND THE WORK</span>
           <h3>Skills with a purpose.</h3>
@@ -122,6 +122,8 @@ export default function WorkContent() {
                   "Professional certifications": "certifications",
                   "Awards & recognition": "awards",
                   "Conferences & gatherings": "conferences",
+                  Languages: "languages",
+                  Interests: "interests",
                 } as Record<string, string>
               )[group.title]
             }
@@ -139,6 +141,20 @@ export default function WorkContent() {
             {group.title === "Conferences & gatherings" && (
               <EditorialPhoto context="conferences" />
             )}
+            <div className="highlight-affiliations">
+              {group.title === "Professional certifications" && (
+                <OrganizationLogo name="Google" />
+              )}
+              {group.title === "Awards & recognition" && (
+                <OrganizationLogo name="USIU-Africa" />
+              )}
+              {group.title === "Conferences & gatherings" && (
+                <>
+                  <OrganizationLogo name="African Leadership Academy" />
+                  <OrganizationLogo name="Mastercard Foundation" />
+                </>
+              )}
+            </div>
             <h3>{group.title}</h3>
             <ul>
               {group.items.map((item) => (

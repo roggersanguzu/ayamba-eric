@@ -1,15 +1,18 @@
+"use client";
+import { useMediaAsset } from "./site-media-provider";
 import Image from "next/image";
 import { organizationFor } from "@/lib/organizations";
 export default function OrganizationLogo({ name }: { name: string }) {
   const organization = organizationFor(name);
+  const asset = useMediaAsset(`logo.${organization?.id}`);
   return (
     <span className="organization-logo" data-organization={organization?.id}>
-      {organization?.logo ? (
+      {asset.src ? (
         <Image
-          src={`/images/organizations/${organization.logo}`}
+          src={asset.src}
           width={110}
           height={54}
-          alt={`${organization.name} logo`}
+          alt={asset.alt}
           unoptimized
         />
       ) : (

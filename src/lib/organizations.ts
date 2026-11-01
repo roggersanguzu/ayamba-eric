@@ -5,6 +5,12 @@ export type Organization = {
   url: string;
 };
 export const organizations: Organization[] = [
+  {
+    id: "google",
+    name: "Google",
+    logo: "google.png",
+    url: "https://grow.google/certificates/data-analytics/",
+  },
   { id: "jasper", name: "Jasper Primary School", url: "#jasper" },
   {
     id: "usiu",
@@ -69,29 +75,31 @@ export const organizations: Organization[] = [
 ];
 export function organizationFor(name: string) {
   const text = name.toLowerCase();
-  const id = text.includes("jasper")
-    ? "jasper"
-    : text.includes("sciences")
-      ? "sciences-po"
-      : text.includes("baobab") || text.includes("arizona")
-        ? "asu"
-        : text.includes("mastercard")
-          ? "mastercard"
-          : text.includes("united states") || text.includes("usiu")
-            ? "usiu"
-            : text.includes("african leadership")
-              ? "ala"
-              : text.includes("deepening") || text.includes("fsd")
-                ? "fsd"
-                : text.includes("chuchu")
-                  ? "chuchu"
-                  : text.includes("brac")
-                    ? "brac"
-                    : text.includes("ciyota")
-                      ? "ciyota"
-                      : text.includes("cornerstone")
-                        ? "cornerstone"
-                        : undefined;
+  const id = text.includes("google")
+    ? "google"
+    : text.includes("jasper")
+      ? "jasper"
+      : text.includes("sciences")
+        ? "sciences-po"
+        : text.includes("baobab") || text.includes("arizona")
+          ? "asu"
+          : text.includes("mastercard")
+            ? "mastercard"
+            : text.includes("united states") || text.includes("usiu")
+              ? "usiu"
+              : text.includes("african leadership")
+                ? "ala"
+                : text.includes("deepening") || text.includes("fsd")
+                  ? "fsd"
+                  : text.includes("chuchu")
+                    ? "chuchu"
+                    : text.includes("brac")
+                      ? "brac"
+                      : text.includes("ciyota")
+                        ? "ciyota"
+                        : text.includes("cornerstone")
+                          ? "cornerstone"
+                          : undefined;
   return organizations.find((item) => item.id === id);
 }
 export function experienceId(organization: string, role: string) {

@@ -17,9 +17,7 @@ test("the client navigation offers six direct destinations and an always-visible
     await expect(link).toHaveAttribute("href", `#${id}`);
     await link.click();
     await expect(page.locator(`#${id} h1, #${id} h2`).first()).toBeInViewport();
-    await expect(
-      page.locator("header").getByRole("link", { name: "Download CV" }),
-    ).toBeVisible();
+    await expect(page.locator("header .header-cv")).toBeVisible();
   }
 });
 

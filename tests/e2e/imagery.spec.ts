@@ -35,6 +35,7 @@ test("public imagery uses local client photographs and organization logos", asyn
   request,
 }) => {
   await page.goto("/");
+  await expect(page.getByRole("status", { name: "Loading portfolio" })).toHaveCount(0);
   const sources = await page
     .locator("main img:not(dialog img)")
     .evaluateAll((images) =>

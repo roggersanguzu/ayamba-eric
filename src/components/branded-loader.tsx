@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SitePhoto from "./site-photo";
 
 export default function BrandedLoader({
   compact = false,
@@ -16,13 +16,7 @@ export default function BrandedLoader({
         <span className="spinner-ring ring-outer" />
         <span className="spinner-ring ring-inner" />
         <div className="spinner-photo">
-          <Image
-            src="/images/eric-head.webp"
-            alt=""
-            fill
-            priority
-            sizes="140px"
-          />
+          <SitePhoto mediaKey="brand.avatar" fill priority sizes="140px" />
         </div>
         <i className="spinner-dot" />
       </div>

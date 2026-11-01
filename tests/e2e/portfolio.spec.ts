@@ -106,7 +106,7 @@ test("configured admin can sign in, publish without a website, update, delete an
   }
   await page.getByRole("button", { name: "Contact inbox" }).click();
   await expect(
-    page.getByRole("heading", { name: "Contact inbox" }),
+    page.getByRole("heading", { name: "Contact inbox", level: 2 }),
   ).toBeVisible();
   await page.screenshot({ path: "test-results/admin.png", fullPage: true });
   await page.getByRole("button", { name: "Sign out" }).click();

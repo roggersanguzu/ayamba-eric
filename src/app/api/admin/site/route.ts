@@ -7,6 +7,7 @@ import { sameOrigin } from "@/lib/request-security";
 import type { SiteData, Project } from "@/lib/types";
 const editableFields: (keyof SiteData)[] = [
   "profileImage",
+  "media",
   "instagram",
   "facebook",
   "name",
@@ -34,7 +35,22 @@ const editableFields: (keyof SiteData)[] = [
 ];
 function invalidate() {
   revalidateTag("portfolio", { expire: 0 });
-  revalidatePath("/");
+  revalidatePath("/", "layout");
+}
+export async function GET() {
+  if (!(await isAdmin()))
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  try {
+    return NextResponse.json(
+      { data: await getAdminSiteData() },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  } catch {
+    return NextResponse.json(
+      { error: "Unable to read portfolio content." },
+      { status: 503 },
+    );
+  }
 }
 export async function PUT(request: Request) {
   if (!(await isAdmin()))

@@ -32,7 +32,12 @@ export default function ContactForm() {
     }
   }
   return (
-    <form className="contact-form" onSubmit={contact} ref={formRef}>
+    <form
+      id="contact-form"
+      className="contact-form"
+      onSubmit={contact}
+      ref={formRef}
+    >
       <div className="form-row">
         <label>
           Your name

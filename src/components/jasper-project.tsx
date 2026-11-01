@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SitePhoto, { SiteMediaCaption } from "./site-photo";
 import type { Project } from "@/lib/types";
 import { sources } from "@/lib/defaults";
 import { ArrowUpRight } from "./icons";
@@ -33,13 +33,14 @@ export default function JasperProject({
       </div>
       <article className="jasper-feature glass-card" id="jasper">
         <div className="jasper-feature-photo">
-          <Image
-            src="/images/jasper-school.webp"
-            alt="Eric and fellow founders at the launch of Jasper Primary School in Nyairongo"
+          <SitePhoto
+            mediaKey="photo.project-jasper.0"
             fill
             sizes="(max-width:760px) 100vw, 55vw"
           />
-          <span>NYAIRONGO / KIKUUBE, UGANDA</span>
+          <span>
+            <SiteMediaCaption mediaKey="photo.project-jasper.0" />
+          </span>
         </div>
         <div className="jasper-feature-copy">
           <OrganizationLogo name="Jasper Primary School" />
@@ -47,7 +48,7 @@ export default function JasperProject({
           <h3>{project.title}</h3>
           <p>{project.summary}</p>
           <p>{project.description}</p>
-          <div className="jasper-metrics">
+          <div className="jasper-metrics" id="jasper-impact">
             <span>
               <b>{learners || "521"}</b>Learners at Jasper
             </span>

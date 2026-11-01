@@ -1,4 +1,5 @@
-﻿export function safeUrl(value: unknown, local = false): value is string {
+import { mediaSlotKeys } from "./site-media";
+export function safeUrl(value: unknown, local = false): value is string {
   if (typeof value !== "string") return false;
   if (value === "") return true;
   if (local && value.startsWith("/") && !value.startsWith("//")) return true;
@@ -46,16 +47,85 @@ export function validProfile(value: unknown): string | null {
   if (p.profileImage !== undefined && !safeImage(p.profileImage))
     return "Upload a portrait or use its Cloudinary image URL.";
   for (const [key, v] of Object.entries(p)) {
-    if (["projects", "services", "education", "skills", "heroSections"].includes(key)) continue;
+    if (
+      [
+        "projects",
+        "services",
+        "education",
+        "skills",
+        "heroSections",
+        "media",
+      ].includes(key)
+    )
+      continue;
     if (typeof v !== "string" || v.length > 15000)
       return "Profile fields must be text.";
   }
-  if (p.heroSections !== undefined && (
-    !Array.isArray(p.heroSections) || p.heroSections.length < 1 || p.heroSections.length > 8 ||
-    p.heroSections.some(section => !section || typeof section !== "object" ||
-      typeof section.title !== "string" || !section.title.trim() || section.title.length > 120 ||
-      typeof section.body !== "string" || !section.body.trim() || section.body.length > 10000)
-  )) return "Add 1–8 hero accordion sections with a title and biography text.";
+  if (p.media !== undefined) {
+    if (
+      !p.media ||
+      typeof p.media !== "object" ||
+      Array.isArray(p.media) ||
+      Object.keys(p.media).length > mediaSlotKeys.size
+    )
+      return "Invalid media library.";
+    for (const [key, asset] of Object.entries(p.media)) {
+      if (
+        !mediaSlotKeys.has(key) ||
+        !asset ||
+        typeof asset !== "object" ||
+        Array.isArray(asset)
+      )
+        return "Unknown image placement.";
+      const image = asset as Record<string, unknown>;
+      if (
+        typeof image.src !== "string" ||
+        !image.src ||
+        image.src.length > 2000 ||
+        !safeImage(image.src) ||
+        typeof image.alt !== "string" ||
+        !image.alt.trim() ||
+        image.alt.length > 250 ||
+        typeof image.caption !== "string" ||
+        image.caption.length > 600 ||
+        Object.keys(image).some(
+          (field) => !["src", "alt", "caption", "position"].includes(field),
+        )
+      )
+        return "Use an uploaded image, alternative text and a short caption for each placement.";
+      if (
+        image.position !== undefined &&
+        ![
+          "center",
+          "top",
+          "bottom",
+          "left",
+          "right",
+          "50% 25%",
+          "50% 8%",
+        ].includes(String(image.position))
+      )
+        return "Choose a valid image focus.";
+    }
+  }
+  if (
+    p.heroSections !== undefined &&
+    (!Array.isArray(p.heroSections) ||
+      p.heroSections.length < 1 ||
+      p.heroSections.length > 8 ||
+      p.heroSections.some(
+        (section) =>
+          !section ||
+          typeof section !== "object" ||
+          typeof section.title !== "string" ||
+          !section.title.trim() ||
+          section.title.length > 120 ||
+          typeof section.body !== "string" ||
+          !section.body.trim() ||
+          section.body.length > 10000,
+      ))
+  )
+    return "Add 1–8 hero accordion sections with a title and biography text.";
   for (const key of [
     "linkedin",
     "x",

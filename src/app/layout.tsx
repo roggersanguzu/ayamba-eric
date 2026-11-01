@@ -1,3 +1,5 @@
+import { getSiteData } from "@/lib/site-data";
+import SiteMediaProvider from "@/components/site-media-provider";
 ﻿import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 const manrope = localFont({
@@ -73,9 +75,10 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: "#252e40",
 };
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const data = await getSiteData();
   return (
     <html
       lang="en"
@@ -90,7 +93,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body>{children}</body>
+      <body><SiteMediaProvider media={data.media || {}}>{children}</SiteMediaProvider></body>
     </html>
   );
 }

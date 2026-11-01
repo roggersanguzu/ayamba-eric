@@ -51,6 +51,7 @@ export default function Portfolio({
         Skip to content
       </a>
       <PortfolioHeader
+        cvUrl={data.cvUrl || "/Eric%20Ayamba-CV.pdf"}
         socials={{
           linkedin: data.linkedin,
           instagram: data.instagram,
@@ -103,7 +104,7 @@ export default function Portfolio({
                     {data.email} <Arrow />
                   </a>
                 )}
-                <div className="social-links">
+                <div className="social-links" id="contact-socials">
                   {socials.map(([label, url]) => (
                     <a href={url} key={label} target="_blank" rel="noreferrer">
                       {label} <Arrow />

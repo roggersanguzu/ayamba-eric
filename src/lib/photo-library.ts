@@ -3,6 +3,7 @@ export type OwnedPhoto = {
   alt: string;
   caption: string;
   sourceId: string;
+  position?: string;
 };
 
 // One source belongs to exactly one editorial context, including every carousel slide.
@@ -10,7 +11,7 @@ export const photoLibrary: Record<string, OwnedPhoto[]> = {
   hero: [
     {
       src: "/images/journey/eric-img_0683-1DKZ2n.webp",
-      alt: "Eric in graduation robes holding an award",
+      alt: "Eric Ayamba in graduation robes holding his Top Student in Finance award",
       caption: "USIU-Africa graduation and recognition.",
       sourceId: "1DKZ2nTbnGE-k1nYLdXzpCInzztz1bKHj",
     },
@@ -181,10 +182,10 @@ export const photoLibrary: Record<string, OwnedPhoto[]> = {
   ],
   work: [
     {
-      src: "/images/journey/eric-img_0406-1KT9gu.webp",
-      alt: "Eric with fellow event participants outdoors",
-      caption: "Experience shaped by human connections.",
-      sourceId: "1KT9gusZ4i7Z5QJnnVT5HOjDj5t6KpkD3",
+      src: "/images/eric-profile.webp",
+      alt: "Eric Ayamba in a navy blazer, smiling with his arms folded",
+      caption: "Eric Ayamba. Knowledge in service of community.",
+      sourceId: "eric-professional-portrait",
     },
   ],
   "journal-impact": [

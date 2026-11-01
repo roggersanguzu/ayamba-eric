@@ -1,9 +1,10 @@
 "use client";
 import Image from "next/image";
+import { useContextPhotos } from "./site-media-provider";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "./icons";
 
-const scenes = [
+const sceneDetails = [
   {
     src: "/images/journey/eric-img_0683-1DKZ2n.webp",
     alt: "Eric Ayamba in graduation robes holding his Top Student in Finance award",
@@ -30,6 +31,11 @@ export default function HeroLanding({
   name: string;
   learners: string;
 }) {
+  const photos = useContextPhotos("hero");
+  const scenes = sceneDetails.map((scene, index) => ({
+    ...scene,
+    ...photos[index],
+  }));
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(true);
@@ -100,6 +106,9 @@ export default function HeroLanding({
               sizes="(max-width:760px) 100vw, 75vw"
               quality={85}
               className="hero-background-image"
+              style={
+                scene.position ? { objectPosition: scene.position } : undefined
+              }
             />
           </div>
         ))}
@@ -131,7 +140,7 @@ export default function HeroLanding({
               My story <ArrowRight size={17} />
             </a>
           </div>
-          <div className="hero-credentials">
+          <div className="hero-credentials" id="home-credentials">
             <span>
               <b>{learners || "500+"}</b>Learners at Jasper
               <small>Community-led education</small>

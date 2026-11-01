@@ -12,6 +12,7 @@ import {
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import AdminMediaLibrary from "./admin-media-library";
 import ThemeToggle from "./theme-toggle";
 import {
   Browser,
@@ -26,7 +27,8 @@ import {
   Globe,
 } from "./icons";
 import "../app/admin-studio.css";
-import type { SiteData, Project } from "@/lib/types";
+import "../app/media-library.css";
+import type { SiteData, Project, MediaOverrides } from "@/lib/types";
 const blank: Project = {
   id: "",
   title: "",
@@ -56,6 +58,7 @@ export default function AdminDashboard({
   const signingOut = useRef(false);
   const [data, setData] = useState(initialData);
   const [tab, setTab] = useState("overview");
+  const [mediaDirty, setMediaDirty] = useState(false);
   const [savedData, setSavedData] = useState(initialData);
   const [query, setQuery] = useState("");
   const [messageQuery, setMessageQuery] = useState("");
@@ -77,14 +80,14 @@ export default function AdminDashboard({
     );
   useEffect(() => {
     function warn(event: BeforeUnloadEvent) {
-      if (!signingOut.current && (dirty || projectDirty)) {
+      if (!signingOut.current && (dirty || projectDirty || mediaDirty)) {
         event.preventDefault();
         event.returnValue = "";
       }
     }
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty, projectDirty]);
+  }, [dirty, projectDirty, mediaDirty]);
   const filteredProjects = data.projects.filter(
     (item) =>
       (category === "All" || item.category === category) &&
@@ -123,6 +126,12 @@ export default function AdminDashboard({
       description: "Share the work that moves communities forward.",
     },
     {
+      id: "media",
+      label: "Media library",
+      icon: Browser,
+      description: "The right photograph, in the right place.",
+    },
+    {
       id: "inbox",
       label: "Contact inbox",
       icon: Mail,
@@ -152,7 +161,7 @@ export default function AdminDashboard({
   }
   function signOut() {
     if (
-      (dirty || projectDirty) &&
+      (dirty || projectDirty || mediaDirty) &&
       !window.confirm("Sign out and discard unsaved changes?")
     )
       return;
@@ -201,6 +210,36 @@ export default function AdminDashboard({
       );
       router.refresh();
     });
+  }
+  async function saveMedia(media: MediaOverrides) {
+    setBusy(true);
+    setFailed(false);
+    setNotice("");
+    try {
+      const result = await request("/api/admin/site", "PUT", { media });
+      setData((current) => ({
+        ...current,
+        media: result.data.media,
+        updatedAt: result.data.updatedAt,
+      }));
+      setSavedData((current) => ({
+        ...current,
+        media: result.data.media,
+        updatedAt: result.data.updatedAt,
+      }));
+      setNotice(
+        "Media saved. Photos and logos are updated throughout the site.",
+      );
+      router.refresh();
+    } catch (error) {
+      setFailed(true);
+      setNotice(
+        error instanceof Error ? error.message : "Unable to publish media.",
+      );
+      throw error;
+    } finally {
+      setBusy(false);
+    }
   }
   async function saveProject(event: FormEvent) {
     event.preventDefault();
@@ -350,12 +389,12 @@ export default function AdminDashboard({
               <p>{currentSection.description}</p>
             </div>
             <span
-              className={`studio-save-status ${dirty || projectDirty ? "is-dirty" : ""}`}
+              className={`studio-save-status ${dirty || projectDirty || mediaDirty ? "is-dirty" : ""}`}
             >
               <span />
               {busy
                 ? "Working..."
-                : dirty || projectDirty
+                : dirty || projectDirty || mediaDirty
                   ? "Unsaved changes"
                   : "All changes saved"}
             </span>
@@ -368,6 +407,15 @@ export default function AdminDashboard({
               {notice}
             </div>
           )}
+          <div hidden={tab !== "media"}>
+            <AdminMediaLibrary
+              initialMedia={initialData.media || {}}
+              busy={busy}
+              onDirtyChange={setMediaDirty}
+              onBusyChange={setBusy}
+              onPublish={saveMedia}
+            />
+          </div>
           {tab === "overview" && (
             <>
               <section className="studio-welcome">
@@ -604,15 +652,51 @@ export default function AdminDashboard({
                     </Field>
                   </Fragment>
                 ))}
-                <h3 className="studio-form-section">Hero accordion biography</h3>
-                <p className="admin-notice studio-form-section">Each section appears in the hero accordion. Edit the headings and text below; separate paragraphs with a blank line.</p>
+                <h3 className="studio-form-section">
+                  Hero accordion biography
+                </h3>
+                <p className="admin-notice studio-form-section">
+                  Each section appears in the hero accordion. Edit the headings
+                  and text below; separate paragraphs with a blank line.
+                </p>
                 {data.heroSections.map((section, index) => (
                   <Fragment key={index}>
                     <Field label={`Accordion ${index + 1} heading`} wide>
-                      <input required maxLength={120} value={section.title} onChange={(event) => setData(current => ({ ...current, heroSections: current.heroSections.map((item, itemIndex) => itemIndex === index ? { ...item, title: event.target.value } : item) }))} />
+                      <input
+                        required
+                        maxLength={120}
+                        value={section.title}
+                        onChange={(event) =>
+                          setData((current) => ({
+                            ...current,
+                            heroSections: current.heroSections.map(
+                              (item, itemIndex) =>
+                                itemIndex === index
+                                  ? { ...item, title: event.target.value }
+                                  : item,
+                            ),
+                          }))
+                        }
+                      />
                     </Field>
                     <Field label={`Accordion ${index + 1} text`} wide>
-                      <textarea required maxLength={10000} rows={7} value={section.body} onChange={(event) => setData(current => ({ ...current, heroSections: current.heroSections.map((item, itemIndex) => itemIndex === index ? { ...item, body: event.target.value } : item) }))} />
+                      <textarea
+                        required
+                        maxLength={10000}
+                        rows={7}
+                        value={section.body}
+                        onChange={(event) =>
+                          setData((current) => ({
+                            ...current,
+                            heroSections: current.heroSections.map(
+                              (item, itemIndex) =>
+                                itemIndex === index
+                                  ? { ...item, body: event.target.value }
+                                  : item,
+                            ),
+                          }))
+                        }
+                      />
                     </Field>
                   </Fragment>
                 ))}
@@ -797,8 +881,9 @@ export default function AdminDashboard({
                       : "Add a community initiative"}
                   </h2>
                   <p className="admin-notice">
-                    A website and photograph are optional. Use a source story or
-                    organisation page where available.
+                    To update the public Jasper photo, use Media library and
+                    select Jasper. A website and photograph are optional. Use a
+                    source story or organisation page where available.
                   </p>
                   <div className="admin-grid">
                     {(

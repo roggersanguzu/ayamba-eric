@@ -21,8 +21,16 @@ export type Service = {
 };
 
 export type HeroSection = { title: string; body: string };
+export type MediaAsset = {
+  src: string;
+  alt: string;
+  caption: string;
+  position?: string;
+};
+export type MediaOverrides = Record<string, MediaAsset>;
 
 export type SiteData = {
+  media?: MediaOverrides;
   profileImage?: string;
   instagram?: string;
   facebook?: string;
@@ -47,7 +55,12 @@ export type SiteData = {
   projectsDelivered: string;
   sectorsServed: string;
   cvUrl: string;
-  education: { qualification: string; institution: string; period: string; detail?: string }[];
+  education: {
+    qualification: string;
+    institution: string;
+    period: string;
+    detail?: string;
+  }[];
   services: Service[];
   skills: string[];
   projects: Project[];

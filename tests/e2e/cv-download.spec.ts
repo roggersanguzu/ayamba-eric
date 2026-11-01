@@ -15,9 +15,7 @@ test("navigation downloads Eric's supplied CV on desktop and mobile", async ({
     await page.goto("/");
     if (width <= 980)
       await page.getByRole("button", { name: "Open navigation menu" }).click();
-    const link = page
-      .locator("header")
-      .getByRole("link", { name: "Download CV" });
+    const link = page.locator("header .header-cv");
     await expect(link).toBeVisible();
     expect(
       await page.evaluate(

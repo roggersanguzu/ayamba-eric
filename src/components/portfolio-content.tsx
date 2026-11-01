@@ -1,6 +1,5 @@
-import Image from "next/image";
+import SitePhoto from "./site-photo";
 import OrganizationLogo from "./organization-logo";
-import { photoLibrary } from "@/lib/photo-library";
 import EditorialPhoto from "./editorial-photo";
 import type { SiteData } from "@/lib/types";
 import { sources } from "@/lib/defaults";
@@ -33,7 +32,7 @@ export function AboutContent({ data }: { data: SiteData }) {
             Meet me on LinkedIn <Arrow />
           </a>
         </div>
-        <div className="about-story">
+        <div className="about-story" id="about-story">
           <span className="overline">MY STORY</span>
           <h3>From Nyairongo, with purpose.</h3>
           <p>
@@ -43,7 +42,7 @@ export function AboutContent({ data }: { data: SiteData }) {
             others.
           </p>
           <p>{data.about}</p>
-          <div className="about-values">
+          <div className="about-values" id="values">
             <h3>What guides my work</h3>
             <p>
               Inclusive development. Equal opportunity. Community empowerment.
@@ -73,7 +72,7 @@ export function AboutContent({ data }: { data: SiteData }) {
           )}
         </div>
       </div>
-      <div className="about-biography">
+      <div className="about-biography" id="about-biography">
         {data.heroSections.map((section) => (
           <article key={section.title}>
             <h3>{section.title}</h3>
@@ -164,13 +163,13 @@ export function JournalContent({ data }: { data: SiteData }) {
       <div className="journal-grid">
         <a href={sources.impact} target="_blank" rel="noreferrer">
           <div className="journal-photo" data-photo-context="journal-impact">
-            <Image
-              src={photoLibrary["journal-impact"][0].src}
-              alt={photoLibrary["journal-impact"][0].alt}
+            <SitePhoto
+              mediaKey="photo.journal-impact.0"
               fill
               sizes="(max-width: 760px) 90vw, 45vw"
             />
           </div>
+          <OrganizationLogo name="USIU-Africa" />
           <span className="overline">USIU-AFRICA · 29 JANUARY 2026</span>
           <h3>How Eric Ayamba is transforming education in rural Uganda</h3>
           <span className="text-link">
@@ -179,13 +178,13 @@ export function JournalContent({ data }: { data: SiteData }) {
         </a>
         <a href={sources.launch} target="_blank" rel="noreferrer">
           <div className="journal-photo" data-photo-context="journal-launch">
-            <Image
-              src={photoLibrary["journal-launch"][0].src}
-              alt={photoLibrary["journal-launch"][0].alt}
+            <SitePhoto
+              mediaKey="photo.journal-launch.0"
               fill
               sizes="(max-width: 760px) 90vw, 45vw"
             />
           </div>
+          <OrganizationLogo name="USIU-Africa" />
           <span className="overline">USIU-AFRICA · 16 APRIL 2025</span>
           <h3>A school, a community, and the beginning of something bigger</h3>
           <span className="text-link">

@@ -1,7 +1,7 @@
 ﻿"use client";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import SitePhoto from "./site-photo";
 import { ArrowLeft, ArrowRight, Eye, EyeOff } from "./icons";
 import ThemeToggle from "./theme-toggle";
 export default function AdminLogin() {
@@ -56,12 +56,7 @@ export default function AdminLogin() {
             milestones moving forward.
           </p>
           <div className="studio-identity">
-            <Image
-              src="/images/eric-head.webp"
-              alt="Eric Ayamba"
-              width={60}
-              height={60}
-            />
+            <SitePhoto mediaKey="brand.avatar" width={60} height={60} />
             <span>
               <b>People. Purpose. Possibility.</b>
               <small>Rooted in community. Always growing.</small>
