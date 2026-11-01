@@ -1,4 +1,7 @@
 import EditorialPhoto from "./editorial-photo";
+import OrganizationLogo from "./organization-logo";
+import OrganizationRail from "./organization-rail";
+import { experienceId } from "@/lib/organizations";
 import {
   workExperience,
   leadershipExperience,
@@ -30,6 +33,18 @@ export default function WorkContent() {
           From community-led education to financial stewardship, a career built
           around people and possibility.
         </p>
+      </div>
+      <OrganizationRail />
+      <div className="work-locations" aria-label="Work and learning locations">
+        <span>ACROSS BORDERS</span>
+        {["Uganda", "Kenya", "South Africa", "Ghana", "France"].map(
+          (place, index) => (
+            <span key={place} style={{ animationDelay: `${index * 0.3}s` }}>
+              <MapPin size={13} />
+              {place}
+            </span>
+          ),
+        )}
       </div>
       <div className="work-layout">
         <aside className="work-intro">
@@ -69,14 +84,16 @@ export default function WorkContent() {
           <h3 className="work-group-title">
             Work experience <span>01 / Professional journey</span>
           </h3>
-          {workExperience.map((item, index) => (
+          {workExperience.map((item) => (
             <ExperienceCard
               key={`${item.organization}-${item.role}`}
               item={item}
-              open={index < 2}
             />
           ))}
-          <h3 id="leadership" className="work-group-title work-leadership-title">
+          <h3
+            id="leadership"
+            className="work-group-title work-leadership-title"
+          >
             Leadership experience <span>02 / Serving others</span>
           </h3>
           {leadershipExperience.map((item) => (
@@ -98,15 +115,50 @@ export default function WorkContent() {
       </div>
       <div className="work-highlights">
         {professionalHighlights.map((group) => (
-          <article id={({ "Professional certifications": "certifications", "Awards & recognition": "awards", "Conferences & gatherings": "conferences" } as Record<string, string>)[group.title]} key={group.title}>
-            {group.title === "Professional certifications" && <EditorialPhoto context="certifications" />}
-            {group.title === "Languages" && <EditorialPhoto context="languages" />}
-            {group.title === "Awards & recognition" && <EditorialPhoto context="awards" />}
-            {group.title === "Conferences & gatherings" && <EditorialPhoto context="conferences" />}
+          <article
+            id={
+              (
+                {
+                  "Professional certifications": "certifications",
+                  "Awards & recognition": "awards",
+                  "Conferences & gatherings": "conferences",
+                } as Record<string, string>
+              )[group.title]
+            }
+            key={group.title}
+          >
+            {group.title === "Professional certifications" && (
+              <EditorialPhoto context="certifications" />
+            )}
+            {group.title === "Languages" && (
+              <EditorialPhoto context="languages" />
+            )}
+            {group.title === "Awards & recognition" && (
+              <EditorialPhoto context="awards" />
+            )}
+            {group.title === "Conferences & gatherings" && (
+              <EditorialPhoto context="conferences" />
+            )}
             <h3>{group.title}</h3>
             <ul>
               {group.items.map((item) => (
-                <li key={item}>{item}</li>
+                <li className="professional-highlight-item" key={item}>
+                  <b>{item}</b>
+                  {group.title === "Professional certifications" && (
+                    <p>
+                      {item.startsWith("Google")
+                        ? "Professional learning in data analysis and evidence-led decision-making."
+                        : "Professional learning in financial modelling and valuation."}
+                    </p>
+                  )}
+                  {group.title === "Awards & recognition" && (
+                    <p>
+                      {item.startsWith("Little Bets")
+                        ? "Gender equity in education. The CV records a $2,500 challenge award."
+                        : "Recognition listed in Eric's CV, reflecting continued learning and community leadership."}
+                    </p>
+                  )}
+                </li>
               ))}
             </ul>
           </article>
@@ -116,15 +168,13 @@ export default function WorkContent() {
   );
 }
 
-function ExperienceCard({
-  item,
-  open = false,
-}: {
-  item: WorkExperience;
-  open?: boolean;
-}) {
+function ExperienceCard({ item }: { item: WorkExperience }) {
   return (
-    <article className="work-entry">
+    <article
+      className="work-entry"
+      id={experienceId(item.organization, item.role)}
+    >
+      <OrganizationLogo name={item.organization} />
       <span className="work-period">{item.period}</span>
       <h4>{item.role}</h4>
       <p className="work-organization">{item.organization}</p>
@@ -132,16 +182,11 @@ function ExperienceCard({
         <MapPin size={13} />
         {item.location}
       </span>
-      <details open={open}>
-        <summary>
-          Responsibilities & achievements <span aria-hidden="true">+</span>
-        </summary>
-        <ul>
-          {item.achievements.map((achievement) => (
-            <li key={achievement}>{achievement}</li>
-          ))}
-        </ul>
-      </details>
+      <ul>
+        {item.achievements.map((achievement) => (
+          <li key={achievement}>{achievement}</li>
+        ))}
+      </ul>
     </article>
   );
 }

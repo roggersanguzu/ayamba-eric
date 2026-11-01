@@ -79,24 +79,20 @@ test("inclusivity settings work, persist and reset", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
 });
-test("manual carousel changes stories and cards can be opened by their heading", async ({
+test("Jasper is the only project and the contact form remains available", async ({
   page,
 }) => {
   await page.goto("/");
-  const title = page.locator(".story-slide b");
-  const original = await title.textContent();
-  await page.getByRole("button", { name: "Next community story" }).click();
-  await expect(title).not.toHaveText(original!);
-  await page.getByRole("button", { name: "Previous community story" }).click();
-  await expect(title).toHaveText(original!);
-  const card = page.locator(".initiative").first();
-  await card.getByRole("heading").click();
-  await expect(card.locator("details")).toHaveAttribute("open", "");
+  await expect(page.locator("#projects .jasper-feature")).toHaveCount(1);
+  await expect(page.locator("#projects h3")).toContainText(
+    "Jasper Primary School",
+  );
   await expect(page.locator(".contact-form input[type=email]")).toHaveAttribute(
     "placeholder",
     "ericayamba@gmail.com",
   );
 });
+
 test("login allows password visibility changes without changing the value", async ({
   page,
 }) => {

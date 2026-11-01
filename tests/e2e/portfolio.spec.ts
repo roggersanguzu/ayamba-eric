@@ -1,5 +1,5 @@
 ﻿import { test, expect } from "@playwright/test";
-test("portfolio navigation, responsive layouts and project discovery", async ({
+test("portfolio navigation, responsive layouts and dedicated Jasper project", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -7,42 +7,24 @@ test("portfolio navigation, responsive layouts and project discovery", async ({
   await page.goto("/");
   await expect(page).toHaveTitle(/Eric Ayamba/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Opportunity begins",
+    "Eric Ayamba",
   );
   await expect(page.locator("body")).not.toContainText("Roggers");
-  const totalProjects = await page.locator(".initiative").count();
-  const communityProjects = await page.locator('.initiative[data-category="Community"]').count();
-  await page.locator("#projects").getByRole("button", { name: "Community", exact: true }).click();
-  await expect(page.locator(".initiative:visible")).toHaveCount(communityProjects);
-  await page.locator("#projects").getByRole("button", { name: "All", exact: true }).click();
-  await page.getByRole("searchbox").fill("Co-founded with Milton");
-  await expect(page.locator(".initiative:visible")).toHaveCount(1);
-  await page.locator(".initiative:visible summary").click();
-  await expect(page.getByText(/Co-founded with Milton/)).toBeVisible();
-  await page.getByRole("searchbox").fill("no-such-initiative");
-  await expect(page.locator(".empty-results")).toBeVisible();
-  await page.getByRole("searchbox").fill("");
-  await expect(page.locator(".initiative:visible")).toHaveCount(totalProjects);
-  await page.screenshot({ path: "test-results/desktop.png", fullPage: true });
+  await expect(page.locator("#projects .jasper-feature")).toHaveCount(1);
+  await expect(page.locator("#projects h3")).toContainText(
+    "Jasper Primary School",
+  );
   for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(
       await page.evaluate(
-        () => document.documentElement.scrollWidth <= window.innerWidth,
+        () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBeTruthy();
   }
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.getByRole("button", { name: "Open navigation" }).click();
-  await page.getByRole("button", { name: "My Journey", exact: true }).click();
-  await page
-    .getByRole("navigation")
-    .getByRole("link", { name: "Education", exact: true })
-    .click();
-  await expect(page.getByRole("navigation")).not.toBeVisible();
-  await page.screenshot({ path: "test-results/mobile.png", fullPage: true });
   expect(errors).toEqual([]);
 });
+
 test("configured admin can sign in, publish without a website, update, delete and sign out", async ({
   page,
   request,
@@ -118,7 +100,7 @@ test("configured admin can sign in, publish without a website, update, delete an
       "Updated verification record",
     );
     const publicPage = await session.get("/");
-    expect(await publicPage.text()).toContain("E2E temporary initiative");
+    expect(await publicPage.text()).not.toContain("E2E temporary initiative");
   } finally {
     expect((await session.delete(`/api/admin/site/${id}`)).ok()).toBeTruthy();
   }

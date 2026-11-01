@@ -1,18 +1,15 @@
-﻿import Image from "next/image";
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { SiteData } from "@/lib/types";
 import PortfolioHeader from "./portfolio-header";
 import ContactForm from "./contact-form";
-import ProjectControls from "./project-controls";
+import { defaultSiteData } from "@/lib/defaults";
+import HeroLanding from "./hero-landing";
+import JasperProject from "./jasper-project";
+import "../app/portfolio-refresh.css";
 import ScrollReveals from "./scroll-reveals";
 import JourneyGallery from "./journey-gallery";
-import PhotoCarousel from "./photo-carousel";
 import EditorialPhoto from "./editorial-photo";
-import { projectImagery } from "@/lib/project-imagery";
-import HeroIntroduction from "./hero-introduction";
-import HeroStories from "./hero-stories";
 import WorkContent from "./work-content";
-import { sources } from "@/lib/defaults";
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 export default function Portfolio({
@@ -26,10 +23,15 @@ export default function Portfolio({
   educationContent: React.ReactNode;
   journalContent: React.ReactNode;
 }) {
-  const projects = [...data.projects].sort(
-    (a, b) => Number(b.featured) - Number(a.featured),
-  );
-  const usedProjectPhotos = new Set<string>([data.profileImage || "/images/eric-profile.webp"]);
+  const jasper =
+    data.projects.find(
+      (project) =>
+        project.id === "jasper-primary-school" ||
+        project.title === "Jasper Primary School",
+    ) ||
+    defaultSiteData.projects.find(
+      (project) => project.id === "jasper-primary-school",
+    )!;
   const socials = [
     ["LinkedIn", data.linkedin],
     ["Instagram", data.instagram],
@@ -59,69 +61,7 @@ export default function Portfolio({
         }}
       />
       <main id="main">
-        <section className="hero section-shell" id="home">
-          <div className="hero-copy">
-            <p className="overline">
-              <span className="live-dot" /> EDUCATION · LEADERSHIP · COMMUNITY
-            </p>
-            <h1 className="hero-writing">
-              <span className="hero-title-line">{data.heroTitle}</span>
-              <br />
-              <em className="hero-accent-line">{data.heroAccent}</em>
-            </h1>
-            <HeroIntroduction description={data.heroDescription} sections={data.heroSections} />
-            <div className="hero-actions">
-              <a className="button" href="#work">
-                Explore my work <Arrow />
-              </a>
-              <a className="text-link" href="#about">
-                A little about me <span>↓</span>
-              </a>
-            </div>
-            <HeroStories
-              stories={projects
-                .filter((p) => p.featured)
-                .slice(0, 3)
-                .map(({ id, title, summary, url }) => ({
-                  id,
-                  title,
-                  summary,
-                  url,
-                }))}
-            />
-          </div>
-          <figure className="hero-portrait portrait-orbit" data-photo-context="hero">
-            <div className="portrait-halo" aria-hidden="true" />
-            <div className="portrait-disc">
-              <Image
-                src={data.profileImage || "/images/eric-profile.webp"}
-                alt="Eric Ayamba"
-                fill
-                priority
-                fetchPriority="high"
-                sizes="(max-width: 760px) 82vw, 440px"
-                className="portrait-image"
-              />
-            </div>
-            <figcaption>
-              <span className="live-dot" />
-              <span>
-                Eric Ayamba
-                <br />
-                <b>People. Purpose. Possibility.</b>
-              </span>
-            </figcaption>
-            <a
-              className="portrait-social"
-              href={data.instagram}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Follow the journey: Eric on Instagram"
-            >
-              Follow the journey <Arrow />
-            </a>
-          </figure>
-        </section>
+        <HeroLanding name={data.name} learners={data.yearsExperience} />
         <div className="belief-strip">
           <div className="section-shell">
             <span>A BELIEF THAT GUIDES MY WORK</span>
@@ -132,131 +72,9 @@ export default function Portfolio({
           </div>
         </div>
         {aboutContent}
-        <section
-          className="impact-section"
-          aria-label="Documented community impact"
-        >
-          <div className="section-shell impact-grid">
-            <div>
-              <span className="overline">SMALL BEGINNINGS. REAL PEOPLE.</span>
-              <h2>
-                Purpose,
-                <br />
-                <em>put into practice.</em>
-              </h2>
-            </div>
-            <a href={sources.impact} target="_blank" rel="noreferrer">
-              <strong>
-                {data.yearsExperience}
-                <span>↗</span>
-              </strong>
-              <b>Learners at Jasper</b>
-              <small>End of 2025 · USIU-Africa report</small>
-            </a>
-            <a href={sources.giveback} target="_blank" rel="noreferrer">
-              <strong>
-                {data.projectsDelivered}
-                <span>↗</span>
-              </strong>
-              <b>Pupils in the give-back programme</b>
-              <small>Community learning centre · USIU-Africa</small>
-            </a>
-            <a href={sources.launch} target="_blank" rel="noreferrer">
-              <strong>
-                {data.sectorsServed}
-                <span>↗</span>
-              </strong>
-              <b>A new chapter for Nyairongo</b>
-              <small>Jasper Primary School officially opens</small>
-            </a>
-          </div>
-        </section>
-        <WorkContent />
-        <section className="projects-section section-shell" id="projects">
-          <div className="section-label">
-            <span>03 / WORK THAT MATTERS</span>
-            <span>COMMUNITY IN ACTION</span>
-          </div>
-          <div className="section-heading">
-            <h2>
-              Ideas are a beginning.
-              <br />
-              <em>Impact is the work.</em>
-            </h2>
-            <p>
-              Education initiatives, community service and the people at the
-              heart of it all.
-            </p>
-          </div>
-          <ProjectControls
-            categories={[...new Set(data.projects.map((p) => p.category))]}
-            total={projects.length}
-          />
-          <div className="project-grid">
-            {projects.map((project) => {
-              const photo = projectImagery(project, usedProjectPhotos);
-              return (
-              <article
-                className="initiative has-photo"
-                key={project.id}
-                data-category={project.category}
-                data-search={`${project.title} ${project.summary} ${project.description}`.toLowerCase()}
-              >
-                <div className="initiative-photo">
-                  {photo ? <PhotoCarousel photos={photo.photos} label={project.title} context={photo.context} /> : <div className="initiative-artwork" role="img" aria-label={`${project.category}: ${project.title}`}><span>{project.category}</span><b>{project.title}</b></div>}
-                  {photo?.contextual && <span className="context-photo-label">From Eric’s personal photo collection</span>}
-                </div>
-                <div className="initiative-content">
-                  <div className="initiative-meta">
-                    <span>
-                      {project.featured
-                        ? "Featured initiative"
-                        : "Community story"}
-                    </span>
-                    <span>
-                      {project.technologies[2] || project.technologies[0]}
-                    </span>
-                  </div>
-                  <h3>{project.title}</h3>
-                  <p>{project.summary}</p>
-                  <details>
-                    <summary>
-                      Explore this initiative <span>+</span>
-                    </summary>
-                    <div className="initiative-details">
-                      <p>{project.description}</p>
-                      <div className="project-tags">
-                        {project.technologies.map((tag) => (
-                          <span key={tag}>{tag}</span>
-                        ))}
-                      </div>
-                      {project.url && (
-                        <a
-                          href={project.url}
-                          className="text-link"
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          Read the source story <Arrow />
-                        </a>
-                      )}
-                    </div>
-                  </details>
-                </div>
-              </article>
-            ); })}
-          </div>
-          <div className="empty-results" id="project-empty" hidden>
-            <h3>No matching initiatives</h3>
-            <p>Try another search or category.</p>
-          </div>
-          <p className="source-note">
-            A selection of publicly documented work. Individual stories link to
-            their sources; Jasper programmes form part of the school’s wider
-            work.
-          </p>
-        </section>
         {educationContent}
+        <WorkContent />
+        <JasperProject project={jasper} learners={data.yearsExperience} />
         {journalContent}
         <JourneyGallery />
         <section className="contact-section" id="contact">

@@ -1,7 +1,10 @@
 import { test, expect } from "@playwright/test";
 import { photoLibrary } from "../../src/lib/photo-library";
 import { defaultSiteData } from "../../src/lib/defaults";
-import { projectImagery, reservedSitePhotos } from "../../src/lib/project-imagery";
+import {
+  projectImagery,
+  reservedSitePhotos,
+} from "../../src/lib/project-imagery";
 
 test("project allocation avoids shared category photos and duplicate uploads", () => {
   const used = new Set<string>();
@@ -11,40 +14,46 @@ test("project allocation avoids shared category photos and duplicate uploads", (
     expect(reservedSitePhotos).not.toContain(photo!.src);
   }
   expect(used.size).toBe(defaultSiteData.projects.length);
-  const projects = defaultSiteData.projects.filter(project => project.category === "Education");
+  const projects = defaultSiteData.projects.filter(
+    (project) => project.category === "Education",
+  );
   const duplicate = "/images/jasper-school.webp";
   const assigned = new Set<string>();
   const first = projectImagery({ ...projects[0], image: duplicate }, assigned);
   const second = projectImagery({ ...projects[1], image: duplicate }, assigned);
   expect(first?.src).not.toBe(second?.src);
   expect(first?.context).not.toBe(second?.context);
-  const stock = projectImagery({ ...projects[0], image: "/images/context/books.webp" });
+  const stock = projectImagery({
+    ...projects[0],
+    image: "/images/context/books.webp",
+  });
   expect(stock?.src).not.toContain("/context/");
 });
 
-test("public photos feature Eric and project cards use distinct personal photos", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", error => errors.push(error.message));
+test("public imagery uses local client photographs and organization logos", async ({
+  page,
+  request,
+}) => {
   await page.goto("/");
-  const images = page.locator("main img:not(dialog img)");
-  const sources = await images.evaluateAll(elements => elements.map(element => {
-    const url = new URL((element as HTMLImageElement).src, location.href);
-    return url.searchParams.get("url") || url.pathname;
-  }));
+  const sources = await page
+    .locator("main img:not(dialog img)")
+    .evaluateAll((images) =>
+      images.map((image) => {
+        const url = new URL((image as HTMLImageElement).src, location.href);
+        return url.searchParams.get("url") || url.pathname;
+      }),
+    );
   expect(sources.length).toBeGreaterThan(20);
-  for (const source of sources) {
-    expect(source, "Only Eric's own photographs should appear on the public page").toMatch(/^\/images\/(journey\/[^/]+\.webp|jasper-school\.webp|eric-profile\.webp)$/);
+  const photos = sources.filter(
+    (source) => !source.includes("/organizations/"),
+  );
+  expect(new Set(photos).size).toBe(photos.length);
+  for (const source of new Set(sources)) {
+    expect(source).toMatch(
+      /^\/images\/(journey\/[^/]+\.webp|organizations\/[^/]+|jasper-school\.webp|eric-profile\.webp)$/,
+    );
+    const response = await request.get(source);
+    expect(response.ok(), source).toBeTruthy();
   }
-  expect(new Set(sources).size, "One image must never appear in separate page contexts").toBe(sources.length);
-  const projectSources = await page.locator(".initiative-photo img").evaluateAll(elements => elements.map(element => new URL((element as HTMLImageElement).src, location.href).searchParams.get("url")));
-  expect(new Set(projectSources).size).toBe(projectSources.length);
-  const educationSource = await page.locator("#education img").getAttribute("src");
-  expect(educationSource).toContain(encodeURIComponent(photoLibrary.education[0].src));
-  for (const image of await images.all()) {
-    await image.scrollIntoViewIfNeeded();
-    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
-    await expect(image).toHaveAttribute("alt", /\S/);
-  }
-  await expect(page.locator(".initiative-photo img")).toHaveCount(await page.locator(".initiative").count());
-  expect(errors).toEqual([]);
+  await expect(page.locator(".jasper-feature-photo img")).toHaveCount(1);
 });
