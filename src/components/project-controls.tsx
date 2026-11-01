@@ -1,5 +1,5 @@
 ﻿"use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 export default function ProjectControls({
   categories,
   total,
@@ -9,7 +9,7 @@ export default function ProjectControls({
 }) {
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
-  const [count, setCount] = useState(total);
+  const result = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     let visible = 0;
     document
@@ -23,7 +23,7 @@ export default function ProjectControls({
       });
     const empty = document.getElementById("project-empty");
     if (empty) empty.hidden = visible !== 0;
-    setCount(visible);
+    if (result.current) result.current.textContent = `${visible} ${visible === 1 ? "initiative" : "initiatives"}`;
   }, [filter, query]);
   return (
     <>
@@ -49,8 +49,8 @@ export default function ProjectControls({
           />
         </label>
       </div>
-      <p className="result-count" role="status">
-        {count} {count === 1 ? "initiative" : "initiatives"}
+      <p ref={result} className="result-count" role="status">
+        {total} {total === 1 ? "initiative" : "initiatives"}
       </p>
     </>
   );

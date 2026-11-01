@@ -168,6 +168,8 @@ export default function AdminDashboard({
     perform(async () => {
       await request("/api/auth/logout", "POST");
       signingOut.current = true;
+      // A full navigation clears cached authenticated server content after the cookie changes.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       window.location.assign("/admin/login");
     });
   }

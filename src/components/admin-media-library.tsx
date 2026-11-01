@@ -113,7 +113,7 @@ export default function AdminMediaLibrary({
         </div>
         <p className="admin-notice">
           Choose a section, review its context, then upload a photo or select
-          one from Eric's collection. Changes remain a draft until you publish.
+          one from Eric&apos;s collection. Changes remain a draft until you publish.
         </p>
         <div className="studio-filters">
           <label className="studio-search">
@@ -218,7 +218,7 @@ export default function AdminMediaLibrary({
               </label>
               {!selected.startsWith("logo.") && (
                 <label>
-                  Use Eric's photo collection
+                  Use Eric&apos;s photo collection
                   <select
                     aria-label="Choose an existing photo"
                     value=""
@@ -273,7 +273,7 @@ export default function AdminMediaLibrary({
                     update({ position: e.target.value || undefined })
                   }
                 >
-                  <option value="">Use the section's default crop</option>
+                  <option value="">Use the section&apos;s default crop</option>
                   <option value="center">Center</option>
                   <option value="top">Top</option>
                   <option value="50% 25%">Portrait / upper quarter</option>
@@ -299,7 +299,7 @@ export default function AdminMediaLibrary({
                 }}
               >
                 <RotateCcw size={15} />
-                Restore this placement's default
+                Restore this placement&apos;s default
               </button>
             </fieldset>
           </div>

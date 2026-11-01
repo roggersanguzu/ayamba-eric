@@ -70,7 +70,7 @@ export default function HeroLanding({
       8000,
     );
     return () => clearTimeout(timer);
-  }, [index, paused, reduced, interacting, visible]);
+  }, [index, paused, reduced, interacting, visible, scenes.length]);
   function move(direction: number) {
     setIndex((value) => (value + direction + scenes.length) % scenes.length);
   }

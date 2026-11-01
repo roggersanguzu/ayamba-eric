@@ -142,7 +142,7 @@ export function EducationContent({ data }: { data: SiteData }) {
     </section>
   );
 }
-export function JournalContent({ data }: { data: SiteData }) {
+export function JournalContent() {
   return (
     <section className="journal-section section-shell" id="journal">
       <div className="section-label">

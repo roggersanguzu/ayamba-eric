@@ -39,7 +39,7 @@ export default async function Home() {
         data={data}
         aboutContent={<AboutContent data={data} />}
         educationContent={<EducationContent data={data} />}
-        journalContent={<JournalContent data={data} />}
+        journalContent={<JournalContent />}
       />
     </>
   );

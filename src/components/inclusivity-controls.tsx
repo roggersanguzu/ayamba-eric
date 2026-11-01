@@ -1,5 +1,5 @@
 ﻿"use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Accessibility, Close } from "./icons";
 const initial = { large: false, motion: false, contrast: false, links: false };
 type Settings = typeof initial;
@@ -14,7 +14,7 @@ function apply(settings: Settings) {
 export default function InclusivityControls() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [settings, setSettings] = useState(initial);
-  useEffect(() => {
+  function open() {
     try {
       const saved = JSON.parse(
         localStorage.getItem("portfolio-accessibility") || "{}",
@@ -28,7 +28,8 @@ export default function InclusivityControls() {
       setSettings(next);
       apply(next);
     } catch {}
-  }, []);
+    dialog.current?.showModal();
+  }
   function toggle(key: keyof Settings) {
     const next = { ...settings, [key]: !settings[key] };
     setSettings(next);
@@ -40,7 +41,7 @@ export default function InclusivityControls() {
         className="nav-icon inclusivity-toggle"
         type="button"
         aria-label="Open inclusivity controls"
-        onClick={() => dialog.current?.showModal()}
+        onClick={open}
       >
         <Accessibility size={19} />
       </button>

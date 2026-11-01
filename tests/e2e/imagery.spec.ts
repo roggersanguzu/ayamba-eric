@@ -1,5 +1,4 @@
 import { test, expect } from "@playwright/test";
-import { photoLibrary } from "../../src/lib/photo-library";
 import { defaultSiteData } from "../../src/lib/defaults";
 import {
   projectImagery,
