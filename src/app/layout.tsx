@@ -1,6 +1,7 @@
 import { getSiteData } from "@/lib/site-data";
 import SiteMediaProvider from "@/components/site-media-provider";
-﻿import type { Metadata, Viewport } from "next";
+import { siteUrl } from "@/lib/site-url";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 const manrope = localFont({
   src: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
@@ -11,7 +12,6 @@ const manrope = localFont({
 import "./globals.css";
 import "./redesign.css";
 import "./interactions.css";
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 const description =
   "Discover Eric Ayamba’s work in community-led education, rural development and servant leadership, including Jasper Primary School in Nyairongo, Uganda.";
 export const metadata: Metadata = {

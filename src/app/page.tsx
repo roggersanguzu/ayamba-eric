@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url";
 import {
   AboutContent,
   EducationContent,
@@ -18,7 +19,7 @@ export default async function Home() {
     description: data.heroDescription,
     email: `mailto:${data.email}`,
     telephone: data.kenyaPhone || data.ugandaPhone,
-    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    url: siteUrl,
     sameAs: [data.linkedin, data.x, data.instagram, data.facebook].filter(
       Boolean,
     ),
