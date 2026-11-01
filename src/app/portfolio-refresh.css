@@ -1000,3 +1000,15 @@ html[data-access-motion="true"] .organization-rail-window {
   background: #143e37;
   border-color: #28554d;
 }
+
+/* Give Jasper's detailed school emblem a square, uncropped presentation. */
+.organization-logo[data-organization="jasper"] {
+  width: 84px;
+  height: 84px;
+  padding: 5px;
+}
+.organization-rail-group .organization-logo[data-organization="jasper"] {
+  width: 49px;
+  height: 49px;
+  padding: 3px;
+}

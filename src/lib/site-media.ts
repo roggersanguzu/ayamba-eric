@@ -86,11 +86,13 @@ export const mediaSlots: MediaSlot[] = [
     label: organization.name,
     purpose:
       organization.id === "jasper"
-        ? "Upload the official Jasper logo here to replace the JPS monogram."
+        ? "The official Jasper Primary School emblem supplied by Eric. Replace it here if the school updates its identity."
         : "Use the organization's official logo. The same logo updates everywhere it is shown.",
     default: {
       src: organization.logo
-        ? `/images/organizations/${organization.logo}`
+        ? organization.logo.startsWith("/")
+          ? organization.logo
+          : `/images/organizations/${organization.logo}`
         : "",
       alt: `${organization.name} logo`,
       caption: organization.name,

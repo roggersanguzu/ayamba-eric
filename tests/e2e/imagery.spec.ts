@@ -45,15 +45,21 @@ test("public imagery uses local client photographs and organization logos", asyn
     );
   expect(sources.length).toBeGreaterThan(20);
   const photos = sources.filter(
-    (source) => !source.includes("/organizations/"),
+    (source) =>
+      !source.includes("/organizations/") && source !== "/images/jasper.jpeg",
   );
   expect(new Set(photos).size).toBe(photos.length);
   for (const source of new Set(sources)) {
     expect(source).toMatch(
-      /^\/images\/(journey\/[^/]+\.webp|organizations\/[^/]+|jasper-school\.webp|eric-profile\.webp)$/,
+      /^\/images\/(journey\/[^/]+\.webp|organizations\/[^/]+|jasper-school\.webp|jasper\.jpeg|eric-profile\.webp)$/,
     );
     const response = await request.get(source);
     expect(response.ok(), source).toBeTruthy();
   }
   await expect(page.locator(".jasper-feature-photo img")).toHaveCount(1);
+  const emblem = page.locator("#jasper .organization-logo img");
+  await expect(emblem).toHaveAttribute("src", "/images/jasper.jpeg");
+  await expect(emblem).toHaveAttribute("alt", "Jasper Primary School logo");
+  await emblem.scrollIntoViewIfNeeded();
+  await expect.poll(() => emblem.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });

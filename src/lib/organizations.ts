@@ -11,7 +11,12 @@ export const organizations: Organization[] = [
     logo: "google.png",
     url: "https://grow.google/certificates/data-analytics/",
   },
-  { id: "jasper", name: "Jasper Primary School", url: "#jasper" },
+  {
+    id: "jasper",
+    name: "Jasper Primary School",
+    logo: "/images/jasper.jpeg",
+    url: "#jasper",
+  },
   {
     id: "usiu",
     name: "USIU-Africa",

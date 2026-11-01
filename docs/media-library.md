@@ -6,7 +6,7 @@ Photos and logos can be managed in **Admin → Media library**.
 4. Select **Publish media changes**. Uploading alone does not publish an image. Publishing saves the placements in MongoDB and invalidates the public page and layout caches.
 5. To undo a placement, select **Restore this placement's default**, then publish again.
 
-The library covers hero slides, About, education, the professional portrait, skills, certifications, awards, conferences, languages, articles, contact, the photo journal, Jasper's feature photo, organization logos, and the loading/sign-in portrait. Organization logo placements are shared across the site's cards and organization shortcuts. An official Jasper logo can be uploaded to replace the JPS monogram. The separate profile portrait used for the admin account remains editable under Profile & story.
+The library covers hero slides, About, education, the professional portrait, skills, certifications, awards, conferences, languages, articles, contact, the photo journal, Jasper's feature photo, organization logos, and the loading/sign-in portrait. Organization logo placements are shared across the site's cards and organization shortcuts. The supplied official Jasper emblem is included by default and can also be replaced through the library. The separate profile portrait used for the admin account remains editable under Profile & story.
 
 The default professional image is Eric's individual navy-blazer portrait, replacing the outdoor group image alongside “Knowledge in service of others.” Existing personal photographs remain available for other appropriate contexts through the collection picker.
 
